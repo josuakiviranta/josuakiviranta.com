@@ -1700,8 +1700,9 @@ const B3Articles = ({ c, lang }: { c: Copy; lang: Lang }) => {
    the title, the byline with the date, the lead, the AI-use block, the
    sections; then Yhteystiedot. Informative, no booking button: the sales
    pages carry the offer, and Finnish Candidates dislike a hard sell (owner,
-   2026-11-28). */
-const B3Article = ({ c, lang, article }: { c: Copy; lang: Lang; article: Article }) => {
+   2026-11-28). Sections 80 / 96 px apart under bigger headings, so the
+   text reads less dense (owner, 2026-11-29). */
+const B3Article =({ c, lang, article }: { c: Copy; lang: Lang; article: Article }) => {
   useBrowserLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
   }, [article.id]);
@@ -1732,7 +1733,7 @@ const B3Article = ({ c, lang, article }: { c: Copy; lang: Lang; article: Article
         </div>
         {t.sections.map((s, i) => (
           <Fragment key={i}>
-            <h2 {...field(`h${i}`)} className={`mt-12 mb-4 type-sub ${editing}`}>{s.heading}</h2>
+            <h2 {...field(`h${i}`)} className={`mt-20 mb-4 type-article-h2 sm:mt-24 ${editing}`}>{s.heading}</h2>
             <div {...field(`b${i}`)} className={`space-y-4 leading-relaxed ${editing}`}>
               <ArticleBody c={c} text={s.text} edit={edit} />
             </div>

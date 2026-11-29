@@ -41,6 +41,7 @@
   --size-title: 2.3em; /* a text page's title (privacy) */
   --size-h2: 1.75em; /* section headers */
   --size-sub: 1.3em; /* the phone menu's link, a text page's subheading */
+  --size-article-h2: 1.5em; /* an article's section heading (owner, 2026-11-29) */
   --size-h3: 1.15em; /* step titles, list headings */
   --size-lead: 1.15em; /* the line under a headline */
   --size-small: 0.85em; /* caps labels, footer, byline */

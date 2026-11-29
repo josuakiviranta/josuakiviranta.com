@@ -34,9 +34,8 @@ export type Article = {
 export const ARTICLES: Article[] = [
   {
     id: "message",
-    published: "2026-11-26",
-    modified: "2026-11-26",
-    draft: true,
+    published: "2026-11-29",
+    modified: "2026-11-29",
     text: {
       // The owner's text, written on the page in writing mode (ticket 26,
       // sessions 24–25) and edited after the Fable 5.1 review (owner,
