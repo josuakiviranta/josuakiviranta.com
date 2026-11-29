@@ -47,6 +47,7 @@ a {
   .type-title,
   .type-h2,
   .type-sub,
+  .type-article-h2,
   .type-h3 {
     font-family: var(--font-display);
     font-weight: var(--weight-display);
@@ -70,6 +71,10 @@ a {
   }
   .type-sub {
     font-size: var(--size-sub);
+  }
+  .type-article-h2 {
+    font-size: var(--size-article-h2);
+    line-height: 1.25;
   }
   .type-h3 {
     font-size: var(--size-h3);

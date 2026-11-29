@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS events (
   name     text,                   -- click: book-call, contact, lang, code-of-conduct-pdf; section: its name
   place    text,                   -- click: where on the page (first-screen, weekly, phone, fi …)
   path     text NOT NULL,
-  page     text,                   -- the ?page= view, empty on Home
+  page     text,                   -- the path after the language (articles/<slug>), empty on Home
   lang     text,
   referrer text,                   -- views only: the referring site's host name
   country  text,

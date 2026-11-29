@@ -17,6 +17,9 @@ import { neon } from "@neondatabase/serverless";
 const LIVE_HOSTS = ["www.josuakiviranta.com", "josuakiviranta.com"];
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|python|curl|wget/i;
 const WORD = /^[a-z0-9-]{1,40}$/;
+// A page is its path after the language, so an article keeps its slug:
+// "articles/candidate-visibility-in-ai-answers".
+const PAGE = /^[a-z0-9/-]{1,80}$/;
 
 const word = (v: unknown) => (typeof v === "string" && WORD.test(v) ? v : null);
 const header = (req: NextApiRequest, name: string) => {
@@ -71,7 +74,7 @@ export default async function hit(req: NextApiRequest, res: NextApiResponse) {
       INSERT INTO events (visitor, type, name, place, path, page, lang, referrer,
                           country, region, city, browser, os, device)
       VALUES (${visitor}, ${type}, ${word(b.name)}, ${word(b.place)},
-              ${typeof b.path === "string" ? b.path.slice(0, 80) : "/"}, ${word(b.page)}, ${word(b.lang)},
+              ${typeof b.path === "string" ? b.path.slice(0, 80) : "/"}, ${typeof b.page === "string" && PAGE.test(b.page) ? b.page : null}, ${word(b.lang)},
               ${type === "view" ? hostOf(b.ref) : null},
               ${header(req, "x-vercel-ip-country")}, ${header(req, "x-vercel-ip-country-region")},
               ${header(req, "x-vercel-ip-city")}, ${browserOf(ua)}, ${osOf(ua)}, ${deviceOf(ua, sw)})`;

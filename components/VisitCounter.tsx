@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/router";
+import { articleBySlug } from "./articles";
+import type { Lang } from "./prototype/homepageCopy";
 
 /* The site's own visit counter (owner, 2026-11-25; chosen over Umami,
    Plausible and Google Analytics). It sends three
@@ -39,8 +41,11 @@ let firstView = true;
 
 export const VisitCounter = () => {
   const router = useRouter();
-  // A new page is a new view; the language switch alone is not.
-  const page = `${router.pathname}?${typeof router.query.page === "string" ? router.query.page : ""}`;
+  // A new page is a new view; the language switch alone is not, so an
+  // article counts by its id, which is the same in every language.
+  const slug = typeof router.query.slug === "string" ? router.query.slug : "";
+  const article = slug ? articleBySlug((router.locale ?? "en") as Lang, slug)?.id ?? slug : "";
+  const page = `${router.pathname}?${typeof router.query.page === "string" ? router.query.page : ""}${article}`;
 
   // One view per page opened; sections are counted again on each view.
   useEffect(() => {

@@ -19,7 +19,12 @@ const old = (query, destination) =>
 const translated = [
   { page: "/finnish-elections-2027", fi: "/eduskuntavaalit-2027", it: "/elezioni-finlandesi-2027" },
   { page: "/services-and-prices", fi: "/palvelut-ja-hinnat", it: "/servizi-e-prezzi" },
+  { page: "/articles", fi: "/artikkelit", it: "/articoli" },
 ];
+
+// Under the articles hub each article has its own address in its own
+// language (pages/articles/[slug].tsx), behind the hub's translated path.
+const sub = { page: "/articles", fi: "/artikkelit", it: "/articoli" };
 
 const nextConfig = {
   reactStrictMode: true,
@@ -38,12 +43,16 @@ const nextConfig = {
       ...translated.flatMap((t) =>
         ["fi", "it"].map((l) => ({ source: `/${l}${t.page}`, destination: `/${l}${t[l]}`, locale: false, permanent: true })),
       ),
+      ...["fi", "it"].map((l) => ({ source: `/${l}${sub.page}/:slug`, destination: `/${l}${sub[l]}/:slug`, locale: false, permanent: true })),
     ];
   },
   async rewrites() {
-    return translated.flatMap((t) =>
-      ["fi", "it"].map((l) => ({ source: `/${l}${t[l]}`, destination: `/${l}${t.page}`, locale: false })),
-    );
+    return [
+      ...translated.flatMap((t) =>
+        ["fi", "it"].map((l) => ({ source: `/${l}${t[l]}`, destination: `/${l}${t.page}`, locale: false })),
+      ),
+      ...["fi", "it"].map((l) => ({ source: `/${l}${sub[l]}/:slug`, destination: `/${l}${sub.page}/:slug`, locale: false })),
+    ];
   },
 }
 
