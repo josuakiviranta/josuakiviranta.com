@@ -1810,7 +1810,9 @@ const VariantB3 = ({ c, lang, route, article }: { c: Copy; lang: Lang; route?: R
       {page === "elections" && <B3Elections c={c} />}
       {page === "services" && <B3Services c={c} />}
       {page === "articles" && <B3Articles c={c} lang={lang} />}
-      {page === "article" && article && <B3Article c={c} lang={lang} article={article} />}
+      {/* Keyed so the language switch and the next article start from their
+          own text: the article's text is held in state. */}
+      {page === "article" && article && <B3Article key={`${article.id}-${lang}`} c={c} lang={lang} article={article} />}
       <Footer c={c} places close={page === "home" || page === "elections" || page === "services" || page === "article"} />
     </main>
   );
