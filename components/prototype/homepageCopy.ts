@@ -78,6 +78,23 @@ export type Copy = {
      2026-11-26); its words are `visibility.sample` (weekly, guide). */
   navServicesPage: string;
   services: { headTitle: string; lead: string };
+  /* The nav's link to the articles hub and the hub's words (ticket 26,
+     owner 2026-11-26): `headTitle` opens the hub's title, `lead` is its
+     search description; `published` labels each article's date; `inFinnish`
+     labels the articles not yet in this language. The articles themselves
+     are in components/articles.ts. */
+  navArticlesPage: string;
+  articles: { headTitle: string; title: string; lead: string; published: string; inFinnish: string };
+  /* How voters used AI in the autumn 2026 elections abroad (owner,
+     2026-11-28: a neutral opening that recurs on the site's pages). Each
+     figure carries its source and date (page-writing rules, rule 6);
+     sources and checks: the map's research/ai-use-in-elections-2026.md.
+     The Finnish is the agent's draft for the owner; EN and IT the agent's. */
+  aiUse: {
+    label: string;
+    figures: { n: string; text: string; source: { label: string; href: string } }[];
+    closing: string;
+  };
   /* The sales section under the first screen (owner, 2026-11-13; was the
      AI-visibility service page). `request.label` is the booking button's
      label. For anyone, companies too. */
@@ -225,6 +242,22 @@ export const COPY: Record<Lang, Copy> = {
     backgroundHeading: "Background",
     navElectionsPage: "Finnish elections 2027",
     navServicesPage: "Services and prices",
+    navArticlesPage: "Articles",
+    articles: {
+      headTitle: "Articles: visibility in AI answers",
+      title: "Articles",
+      lead: "Josua Kiviranta writes on how AI finds and names candidates and companies, from measured data.",
+      published: "Published",
+      inFinnish: "In Finnish",
+    },
+    aiUse: {
+      label: "AI helping voters learn about parties and candidates",
+      figures: [
+        { n: "46 %", text: "of Israeli voters used AI to learn about parties and candidates or to help them choose, in the Knesset election of October 2026.", source: { label: "Bar-Ilan University, October 2026", href: "https://www.jwire.com.au/israeli-voters-ask-ai-how-to-vote-but-few-trust-the-answers/" } },
+        { n: "8–40 %", text: "of US adults looked for election information with AI before the 2026 midterms, depending on how the question was asked.", source: { label: "Princeton University, November 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
+      ],
+      closing: "Finland votes on 18 April 2027. When a voter asks AI, the answer is built from what AI finds online.",
+    },
     services: {
       headTitle: "Services and prices: GEO and visibility in AI answers",
       lead: "Josua Kiviranta: industry analysis and consulting €90 / hour + VAT, continuous measurement of visibility in AI answers €190 / month + VAT.",
@@ -375,6 +408,22 @@ export const COPY: Record<Lang, Copy> = {
     backgroundHeading: "Tausta",
     navElectionsPage: "Eduskuntavaalit 2027",
     navServicesPage: "Palvelut ja hinnat",
+    navArticlesPage: "Artikkelit",
+    articles: {
+      headTitle: "Artikkelit: näkyvyys tekoälyn vastauksissa",
+      title: "Artikkelit",
+      lead: "Josua Kiviranta kirjoittaa siitä, miten tekoäly löytää ja mainitsee ehdokkaita ja yrityksiä, mitatun aineiston pohjalta.",
+      published: "Julkaistu",
+      inFinnish: "Suomeksi",
+    },
+    aiUse: {
+      label: "Tekoäly äänestäjän apuna puolueisiin ja ehdokkaisiin tutustumisessa",
+      figures: [
+        { n: "46 %", text: "israelilaisista äänestäjistä käytti tekoälyä tutustuakseen puolueisiin ja ehdokkaisiin tai valintansa tueksi lokakuun 2026 parlamenttivaaleissa.", source: { label: "Bar-Ilanin yliopisto, lokakuu 2026", href: "https://www.jwire.com.au/israeli-voters-ask-ai-how-to-vote-but-few-trust-the-answers/" } },
+        { n: "8–40 %", text: "yhdysvaltalaisista aikuisista haki tekoälyltä vaalitietoa ennen vuoden 2026 välivaaleja, kysymystavasta riippuen.", source: { label: "Princetonin yliopisto, marraskuu 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
+      ],
+      closing: "Suomessa äänestetään 18.4.2027. Kun äänestäjä kysyy tekoälyltä, vastaus rakentuu siitä, mitä tekoäly löytää verkosta.",
+    },
     services: {
       headTitle: "Palvelut ja hinnat: GEO ja näkyvyys tekoälyn vastauksissa",
       lead: "Josua Kiviranta: toimiala-analyysi ja konsultointi 90 € / h + alv, näkyvyyden jatkuva mittaus tekoälyn vastauksissa 190 € / kk + alv.",
@@ -525,6 +574,22 @@ export const COPY: Record<Lang, Copy> = {
     backgroundHeading: "Formazione ed esperienza",
     navElectionsPage: "Elezioni finlandesi 2027",
     navServicesPage: "Servizi e prezzi",
+    navArticlesPage: "Articoli",
+    articles: {
+      headTitle: "Articoli: visibilità nelle risposte dell’IA",
+      title: "Articoli",
+      lead: "Josua Kiviranta scrive di come l’IA trova e nomina candidati e aziende, sulla base di dati misurati.",
+      published: "Pubblicato",
+      inFinnish: "In finlandese",
+    },
+    aiUse: {
+      label: "L’IA come aiuto agli elettori per conoscere partiti e candidati",
+      figures: [
+        { n: "46 %", text: "degli elettori israeliani ha usato l’IA per conoscere partiti e candidati o per scegliere, nelle elezioni della Knesset di ottobre 2026.", source: { label: "Università Bar-Ilan, ottobre 2026", href: "https://www.jwire.com.au/israeli-voters-ask-ai-how-to-vote-but-few-trust-the-answers/" } },
+        { n: "8–40 %", text: "degli adulti statunitensi ha cercato informazioni elettorali con l’IA prima delle elezioni di metà mandato 2026, a seconda di come è stata posta la domanda.", source: { label: "Università di Princeton, novembre 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
+      ],
+      closing: "La Finlandia vota il 18 aprile 2027. Quando un elettore chiede all’IA, la risposta nasce da ciò che l’IA trova in rete.",
+    },
     services: {
       headTitle: "Servizi e prezzi: GEO e visibilità nelle risposte dell’IA",
       lead: "Josua Kiviranta: analisi di settore e consulenza 90 € / ora + IVA, misurazione continua della visibilità nelle risposte dell’IA 190 € / mese + IVA.",

@@ -9,14 +9,23 @@ import { useRouter } from "next/router";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { MAP_ASPECT, MAP_PINS } from "../officeMapLabels";
 import { COPY, LANGS, type Copy, type Lang, type OfferCopy } from "./homepageCopy";
+import { ARTICLES, type Article, type ArticleText } from "../articles";
 import { pageSlug } from "../SiteHead";
 
 const PHONE = { display: "+358 41 524 2441", href: "tel:+358415242441" };
 /* The owner's Google Calendar booking page (owner, 2026-11-12). */
 const BOOKING = "https://calendar.app.google/vQtX41PcY1mnrfJZ6";
 
-const LangSwitch = ({ lang }: { lang: Lang }) => {
+/* On an article, the other language's article, or that language's hub
+   while the article is not written in it. */
+const LangSwitch = ({ lang, article }: { lang: Lang; article?: Article }) => {
   const router = useRouter();
+  const to = (l: Lang) => {
+    const t = article?.text[l];
+    if (t) router.replace({ pathname: "/articles/[slug]", query: { slug: t.slug } }, `${pageSlug(l, "/articles")}/${t.slug}`, { locale: l, scroll: false });
+    else if (article) router.replace("/articles", pageSlug(l, "/articles"), { locale: l, scroll: false });
+    else router.replace({ pathname: router.pathname, query: router.query }, pageSlug(l, router.pathname), { locale: l, scroll: false });
+  };
   return (
     <div className="text-small tracking-[0.08em]">
       {LANGS.map((l, i) => (
@@ -27,7 +36,7 @@ const LangSwitch = ({ lang }: { lang: Lang }) => {
             data-track-place={l}
             // The same page in the other language's address ("/fi", "/fi/privacy",
             // "/fi/eduskuntavaalit-2027"), where the reader is.
-            onClick={() => router.replace({ pathname: router.pathname, query: router.query }, pageSlug(l, router.pathname), { locale: l, scroll: false })}
+            onClick={() => to(l)}
             className={l === lang ? "font-strong" : "text-muted hover:text-ink"}
           >
             {l.toUpperCase()}
@@ -148,10 +157,11 @@ const Band = ({ children, tight, id, className = "" }: { children: ReactNode; ti
   <section id={id} className={`${tight ? "py-10" : "py-14"} ${className}`}>{children}</section>
 );
 
-const PAGES = ["home", "background", "case", "privacy", "elections", "services"] as const;
+const PAGES = ["home", "background", "case", "privacy", "elections", "services", "articles", "article"] as const;
 /* The pages with their own address (pages/privacy.tsx,
-   pages/finnish-elections-2027.tsx, pages/services-and-prices.tsx). */
-type Route = "privacy" | "elections" | "services";
+   pages/finnish-elections-2027.tsx, pages/services-and-prices.tsx,
+   pages/articles/index.tsx, pages/articles/[slug].tsx). */
+type Route = "privacy" | "elections" | "services" | "articles" | "article";
 type Page = (typeof PAGES)[number];
 
 /* The page shown: the privacy notice has its own address (`route`); the
@@ -234,16 +244,17 @@ const PageNav = ({ path, label, track, lang, current, place, className }: { path
   </Link>
 );
 
-/* The nav's links: the elections page, then services and prices (owner,
-   2026-11-26). */
+/* The nav's links: the elections page, services and prices (owner,
+   2026-11-26), then the articles (ticket 26, owner 2026-11-26). */
 const NavLinks = ({ c, lang, page, place, className }: { c: Copy; lang: Lang; page: Page; place: string; className: string }) => (
   <>
     <PageNav path="/finnish-elections-2027" label={c.navElectionsPage} track="elections-page" lang={lang} current={page === "elections"} place={place} className={className} />
     <PageNav path="/services-and-prices" label={c.navServicesPage} track="services-page" lang={lang} current={page === "services"} place={place} className={className} />
+    <PageNav path="/articles" label={c.navArticlesPage} track="articles-page" lang={lang} current={page === "articles" || page === "article"} place={place} className={className} />
   </>
 );
 
-const B3Header = ({ c, lang, page, go }: { c: Copy; lang: Lang; page: Page; go: (p: Page) => void }) => {
+const B3Header = ({ c, lang, page, go, article }: { c: Copy; lang: Lang; page: Page; go: (p: Page) => void; article?: Article }) => {
   // On phones, once scrolled, one compact row: photo, name, languages; the
   // role comes back at the top (owner, 2026-11-14). The nav sits behind a
   // burger button on phones (owner, 2026-11-16).
@@ -291,7 +302,7 @@ const B3Header = ({ c, lang, page, go }: { c: Copy; lang: Lang; page: Page; go: 
       {/* On phones the languages move into the menu, so the header keeps
           one row (2026-11-16). */}
       <div className="hidden sm:block">
-        <LangSwitch lang={lang} />
+        <LangSwitch lang={lang} article={article} />
       </div>
       <button onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Menu" className="-mr-1 p-1 sm:hidden">
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden>
@@ -307,7 +318,7 @@ const B3Header = ({ c, lang, page, go }: { c: Copy; lang: Lang; page: Page; go: 
       <nav className="absolute inset-x-0 top-full border-b border-rule bg-paper px-5 pb-5 pt-2 sm:hidden">
         <NavLinks c={c} lang={lang} page={page} place="menu" className="block py-2 type-sub" />
         <div className="mt-3">
-          <LangSwitch lang={lang} />
+          <LangSwitch lang={lang} article={article} />
         </div>
       </nav>
     )}
@@ -1401,6 +1412,207 @@ const B3Services = ({ c }: { c: Copy }) => {
   );
 };
 
+/* A date as the language writes it (26.11.2026, 26 November 2026). */
+const showDate = (lang: Lang, iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString({ en: "en-GB", fi: "fi-FI", it: "it-IT" }[lang], { day: "numeric", month: lang === "fi" ? "numeric" : "long", year: "numeric", timeZone: "UTC" });
+
+const DEV = process.env.NODE_ENV !== "production";
+
+/* On localhost only: an article whose text the owner has not approved yet,
+   with the switch to write on the page itself and the last save. */
+const DraftNote = ({ article, edit, status }: { article: Article; edit: boolean; status: string }) =>
+  article.draft && DEV ? (
+    <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border border-dashed border-rule px-4 py-3 text-small text-muted">
+      <span>{edit ? "Kirjoitustila: kirjoita suoraan otsikkoon, ingressiin, väliotsikoihin ja kappaleisiin. Enter aloittaa uuden kappaleen. Tallentuu itsestään." : "Luonnos, vain localhostissa: teksti odottaa omistajan sanoja."}</span>
+      <span className="flex gap-4">
+        {status && <span>{status}</span>}
+        <a className="underline underline-offset-2 hover:text-ink" href={edit ? "?" : "?edit=1"}>{edit ? "Valmis" : "Kirjoita sivulla →"}</a>
+      </span>
+    </div>
+  ) : null;
+
+/* The owner's draft of an article, written on the page on localhost
+   (?edit=1) and saved by pages/api/draft.ts to the dev server's
+   ARTICLE_DRAFTS folder. Every field with `data-f` is read back as plain
+   text; a line break starts a new paragraph. */
+const useArticleDraft = (article: Article, lang: Lang) => {
+  const router = useRouter();
+  const edit = DEV && router.query.edit === "1";
+  const [text, setText] = useState<ArticleText>(article.text[lang]!);
+  // Bumped to redraw the editable fields from `text` (after loading the
+  // saved draft or adding a section); typing itself never redraws them.
+  const [gen, setGen] = useState(0);
+  const [status, setStatus] = useState("");
+  const [descLength, setDescLength] = useState(text.description.length);
+  const ref = useRef<HTMLElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const url = `/api/draft?id=${article.id}&lang=${lang}`;
+  useEffect(() => {
+    if (!DEV || !article.draft) return;
+    fetch(url)
+      .then((r) => (r.status === 200 ? r.json() : null))
+      .then((d) => {
+        if (!d) return;
+        setText((t) => ({ ...t, title: d.title, description: d.description, lead: d.lead, sections: d.sections }));
+        setDescLength(String(d.description).length);
+        setGen((g) => g + 1);
+      })
+      .catch(() => setStatus("Luonnosta ei voitu lukea"));
+  }, [url]); // eslint-disable-line react-hooks/exhaustive-deps
+  const read = (): ArticleText => {
+    const field = (k: string) => (ref.current?.querySelector<HTMLElement>(`[data-f="${k}"]`)?.innerText ?? "").trim();
+    return {
+      ...text,
+      title: field("title"),
+      description: field("description"),
+      lead: field("lead"),
+      sections: text.sections
+        .map((_, i) => ({ heading: field(`h${i}`), text: field(`b${i}`).split(/\n+/).map((l) => l.trim()).filter(Boolean).join("\n\n") }))
+        .filter((x) => x.heading || x.text),
+    };
+  };
+  const save = async (t: ArticleText) => {
+    setStatus("Tallennetaan…");
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(t) }).catch(() => null);
+    setStatus(r?.ok ? `Tallennettu ${new Date().toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" })}` : "Tallennus epäonnistui");
+  };
+  const changed = () => {
+    setDescLength(read().description.length);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => save(read()), 800);
+  };
+  const addSection = () => {
+    const t = read();
+    const next = { ...t, sections: [...t.sections, { heading: "Uusi väliotsikko", text: "Kirjoita tähän." }] };
+    setText(next);
+    setGen((g) => g + 1);
+    save(next);
+  };
+  // The props that make an element an editable field `k` in writing mode.
+  const field = (k: string) =>
+    edit ? { "data-f": k, contentEditable: true, suppressContentEditableWarning: true, onInput: changed, spellCheck: true } : {};
+  return { edit, text, gen, status, descLength, ref, field, addSection };
+};
+
+/* How voters used AI in the autumn 2026 elections abroad (owner,
+   2026-11-28): a ruled block with a black caps label, two big figures each
+   over its line and its source, and the line on Finland (its source link
+   dropped by the owner, 2026-11-28). Meant to recur on
+   the site's pages; the words are `aiUse`. */
+export const AiUseFacts = ({ c }: { c: Copy }) => {
+  const a = c.aiUse;
+  const Source = ({ s }: { s: { label: string; href: string } }) => (
+    <a href={s.href} target="_blank" rel="noopener" data-track="source" data-track-place={s.label} className="doc-link text-small text-muted">{s.label}</a>
+  );
+  return (
+    <aside data-track-section="ai-use" className="border-y border-rule py-8 sm:py-10">
+      <Caps className="block !text-ink">{a.label}</Caps>
+      <div className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-12">
+        {a.figures.map((f) => (
+          <div key={f.n}>
+            <p className="type-display leading-none tabular-nums text-figure">{f.n}</p>
+            <p className="mt-3 leading-snug">{f.text}</p>
+            <p className="mt-2"><Source s={f.source} /></p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-8 leading-snug">{a.closing}</p>
+    </aside>
+  );
+};
+
+/* The articles hub (/fi/artikkelit, /articles, /it/articoli; ticket 26):
+   the heading and one line, then each article's title, its lead and its
+   date, newest first. Articles not yet in this language follow, labelled
+   with their language. */
+const B3Articles = ({ c, lang }: { c: Copy; lang: Lang }) => {
+  const a = c.articles;
+  const newest = [...ARTICLES].sort((x, y) => y.published.localeCompare(x.published));
+  const own = newest.filter((x) => x.text[lang]);
+  const finnish = newest.filter((x) => !x.text[lang] && x.text.fi);
+  const Item = ({ article, l }: { article: Article; l: Lang }) => {
+    const t = article.text[l]!;
+    return (
+      <li className="py-8">
+        {l !== lang && <Caps className="mb-2 block">{a.inFinnish}</Caps>}
+        <Link href={{ pathname: "/articles/[slug]", query: { slug: t.slug } }} as={`${pageSlug(l, "/articles")}/${t.slug}`} locale={l}>
+          <a data-track="article" data-track-place={article.id} className="type-sub hover:underline hover:underline-offset-4" lang={l}>
+            {t.title}
+          </a>
+        </Link>
+        <p className="mt-3 text-muted" lang={l}>{t.lead}</p>
+        <p className="mt-3 text-small text-muted">
+          {a.published} <time dateTime={article.published}>{showDate(lang, article.published)}</time>
+        </p>
+      </li>
+    );
+  };
+  return (
+    <section data-track-section="first-screen" className="mx-page w-column align-page pt-12 pb-24 sm:pt-20 sm:pb-32">
+      <h1 className="type-h1-long">{a.title}</h1>
+      <p className="mt-6 text-lead">{a.lead}</p>
+      <ul className="mt-12 divide-y divide-rule border-y border-rule sm:mt-16">
+        {own.map((x) => <Item key={x.id} article={x} l={lang} />)}
+        {finnish.map((x) => <Item key={x.id} article={x} l="fi" />)}
+      </ul>
+    </section>
+  );
+};
+
+/* One article (/fi/artikkelit/<frame words>; ticket 26): back to the hub,
+   the title, the byline with the date, the AI-use block, the lead, the
+   sections; then Yhteystiedot. Informative, no booking button: the sales
+   pages carry the offer, and Finnish Candidates dislike a hard sell (owner,
+   2026-11-28). */
+const B3Article = ({ c, lang, article }: { c: Copy; lang: Lang; article: Article }) => {
+  useBrowserLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [article.id]);
+  const { edit, text: t, gen, status, descLength, ref, field, addSection } = useArticleDraft(article, lang);
+  const editing = edit ? "min-h-[1.5em] rounded-sm outline-none ring-1 ring-rule focus:ring-ink" : "";
+  return (
+    <>
+      <article ref={ref} key={gen} data-track-section="article" className="mx-page w-column align-page pt-12 pb-24 sm:pt-20 sm:pb-32">
+        <DraftNote article={article} edit={edit} status={status} />
+        {edit && (
+          <div className="mb-8 text-small text-muted">
+            <Caps className="mb-2 block">Hakukuvaus · {descLength} / 160 merkkiä</Caps>
+            <p {...field("description")} className={`${editing} ${descLength > 160 ? "text-ink" : ""}`}>{t.description}</p>
+          </div>
+        )}
+        <Link href="/articles" as={pageSlug(lang, "/articles")} scroll={false}>
+          <a data-track="articles-page" data-track-place="article" className="text-small text-muted hover:text-ink">← {c.navArticlesPage}</a>
+        </Link>
+        <h1 {...field("title")} className={`mt-6 type-title ${editing}`}>{t.title}</h1>
+        <p className="mt-5 text-small text-muted">
+          Josua Kiviranta · {c.articles.published} <time dateTime={article.published}>{showDate(lang, article.published)}</time>
+        </p>
+        <div className="mt-10">
+          <AiUseFacts c={c} />
+        </div>
+        <p {...field("lead")} className={`mt-10 text-lead ${editing}`}>{t.lead}</p>
+        {t.sections.map((s, i) => (
+          <Fragment key={i}>
+            <h2 {...field(`h${i}`)} className={`mt-12 mb-4 type-sub ${editing}`}>{s.heading}</h2>
+            <div {...field(`b${i}`)} className={`space-y-4 leading-relaxed ${editing}`}>
+              {s.text.split("\n\n").map((p, j) => <p key={j}>{p}</p>)}
+            </div>
+          </Fragment>
+        ))}
+        {edit && (
+          <button onClick={addSection} className="mt-8 text-small text-muted underline underline-offset-2 hover:text-ink">
+            + Uusi väliotsikko ja kappale (tyhjennä molemmat poistaaksesi osion)
+          </button>
+        )}
+      </article>
+
+      <Band className="!pb-0">
+        <ContactCentred c={c} />
+      </Band>
+    </>
+  );
+};
+
 const B3Case = ({ c }: { c: Copy }) => {
   const cs = c.caseStudy;
   const client = c.clients.find((cl) => cl.findings);
@@ -1434,23 +1646,25 @@ const B3Case = ({ c }: { c: Copy }) => {
   );
 };
 
-const VariantB3 = ({ c, lang, route }: { c: Copy; lang: Lang; route?: Route }) => {
+const VariantB3 = ({ c, lang, route, article }: { c: Copy; lang: Lang; route?: Route; article?: Article }) => {
   const { page, go } = usePage(route);
   return (
     <main className="mx-auto w-full w-frame px-5 pb-32 sm:px-8">
-      <B3Header c={c} lang={lang} page={page} go={go} />
+      <B3Header c={c} lang={lang} page={page} go={go} article={article} />
       {page === "home" && <B3Home c={c} go={go} />}
       {page === "background" && <B3Background c={c} />}
       {page === "case" && <B3Case c={c} />}
       {page === "privacy" && <B3Privacy c={c} />}
       {page === "elections" && <B3Elections c={c} />}
       {page === "services" && <B3Services c={c} />}
-      <Footer c={c} places close={page === "home" || page === "elections" || page === "services"} />
+      {page === "articles" && <B3Articles c={c} lang={lang} />}
+      {page === "article" && article && <B3Article c={c} lang={lang} article={article} />}
+      <Footer c={c} places close={page === "home" || page === "elections" || page === "services" || page === "article"} />
     </main>
   );
 };
 
-export const HomepageVariant = ({ variant, lang, route }: { variant: string; lang: Lang; route?: Route }) => {
+export const HomepageVariant = ({ variant, lang, route, article }: { variant: string; lang: Lang; route?: Route; article?: Article }) => {
   const c = COPY[lang];
-  return variant === "B3" ? <VariantB3 c={c} lang={lang} route={route} /> : null;
+  return variant === "B3" ? <VariantB3 c={c} lang={lang} route={route} article={article} /> : null;
 };
