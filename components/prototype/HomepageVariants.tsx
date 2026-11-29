@@ -1588,12 +1588,11 @@ const NamedFigures = ({ c, edit }: { c: Copy; edit: boolean }) => {
           <div key={r.ai}>
             <p className="type-display leading-none tabular-nums">
               <span className="text-figure">{q.of - r.n}</span>
-              <span className="text-[1.25em]"> / {q.of}</span>
+              <span className="text-[1.25em]">{"\u00a0/\u00a0"}{q.of}</span>
             </p>
             <p className="mt-2 leading-snug"><b>{r.ai}</b> {c.articles.named}</p>
             {THEME_TAIL[r.ai] && (
               <div className="mt-6">
-                <p className="mb-1 text-small text-muted tabular-nums">{Math.max(...THEME_TAIL[r.ai])} / 10</p>
                 <Spread counts={THEME_TAIL[r.ai]} className="h-[72px] sm:h-20" shade={(i) => (THEME_TAIL[r.ai][i] > 0 ? "fill-ink" : "fill-faint")} />
                 <p className="mt-1 border-t border-faint pt-2 text-small text-muted">{c.articles.tail}</p>
                 <p className="mt-1 text-small text-muted">{c.articles.none.replace("{n}", String(r.n))}</p>

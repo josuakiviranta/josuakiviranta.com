@@ -252,12 +252,12 @@ export const COPY: Record<Lang, Copy> = {
       inFinnish: "In Finnish",
       named: "named",
       tail: "Mentions per candidate in 10 answers",
-      none: "{n} candidates: no mention",
+      none: "{n} candidates: never named",
     },
     aiUse: {
       label: "Voters use AI",
       figures: [
-        { n: "8–40 %", text: "of US adults looked for election information with AI before the 2026 midterms, depending on how the question was asked.", source: { label: "Princeton University, November 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
+        { n: "8–40%", text: "of US adults looked for election information with AI before the 2026 midterms, depending on how the question was asked.", source: { label: "Princeton University, November 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
       ],
       closing: "Finland votes on 18 April 2027. When a voter asks AI, the answer is built from what AI finds online.",
     },
@@ -426,7 +426,7 @@ export const COPY: Record<Lang, Copy> = {
     aiUse: {
       label: "Äänestäjät käyttävät tekoälyä",
       figures: [
-        { n: "8–40 %", text: "yhdysvaltalaisista aikuisista haki tekoälyltä vaalitietoa ennen vuoden 2026 välivaaleja, kysymystavasta riippuen.", source: { label: "Princetonin yliopisto, marraskuu 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
+        { n: "8–40 %", text: "yhdysvaltalaisista aikuisista haki tekoälyltä vaalitietoa ennen vuoden 2026 välivaaleja, kysymystavasta riippuen.", source: { label: "Princetonin yliopisto, marraskuu 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
       ],
       closing: "Suomessa äänestetään 18.4.2027. Kun äänestäjä kysyy tekoälyltä, vastaus rakentuu siitä, mitä tekoäly löytää verkosta.",
     },
@@ -586,7 +586,7 @@ export const COPY: Record<Lang, Copy> = {
       title: "Articoli",
       headDescription: "Josua Kiviranta scrive di come l’IA trova e nomina aziende e singole persone, sulla base di dati misurati.",
       lead: "Scrivo di come l’IA trova e nomina aziende e singole persone, sulla base di dati misurati.",
-      published: "Pubblicato",
+      published: "Pubblicato il",
       inFinnish: "In finlandese",
       named: "ha nominato",
       tail: "Menzioni per candidato in 10 risposte",
@@ -595,7 +595,7 @@ export const COPY: Record<Lang, Copy> = {
     aiUse: {
       label: "Gli elettori usano l’IA",
       figures: [
-        { n: "8–40 %", text: "degli adulti statunitensi ha cercato informazioni elettorali con l’IA prima delle elezioni di metà mandato 2026, a seconda di come è stata posta la domanda.", source: { label: "Università di Princeton, novembre 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
+        { n: "8–40%", text: "degli adulti statunitensi ha cercato informazioni elettorali con l’IA prima delle elezioni di metà mandato del 2026, a seconda di come è stata posta la domanda.", source: { label: "Università di Princeton, novembre 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
       ],
       closing: "La Finlandia vota il 18 aprile 2027. Quando un elettore chiede all’IA, la risposta nasce da ciò che l’IA trova in rete.",
     },

@@ -123,8 +123,10 @@ const hubData = (lang: Lang) => ({
   "@id": `${SITE_URL}${localePath(lang, "/articles")}#hub`,
   name: COPY[lang].articles.headTitle,
   inLanguage: lang,
+  url: `${SITE_URL}${localePath(lang, "/articles")}`,
+  description: COPY[lang].articles.headDescription,
   isPartOf: { "@id": `${SITE_URL}/#site` },
-  hasPart: ARTICLES.filter((a) => a.text[lang]).map((a) => ({ "@id": `${SITE_URL}${articlePath(lang, a)}#article` })),
+  hasPart: ARTICLES.filter((a) => a.text[lang] || a.text.fi).map((a) => ({ "@id": `${SITE_URL}${articlePath(a.text[lang] ? lang : "fi", a)}#article` })),
 });
 
 // One article as Google's Article structured data describes it: the
