@@ -1582,7 +1582,9 @@ const NamedFigures = ({ c, edit }: { c: Copy; edit: boolean }) => {
     <figure data-embed="graafi" contentEditable={edit ? false : undefined} className="!my-10">
       <Caps className="block !text-ink">{q.missedLead}</Caps>
       <div className="mt-4 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12">
-        {q.missed.map((r) => (
+        {/* ChatGPT first in the article (owner, 2026-11-29); the elections
+            page keeps Claude first. */}
+        {[...q.missed].reverse().map((r) => (
           <div key={r.ai}>
             <p className="type-display leading-none tabular-nums">
               <span className="text-figure">{q.of - r.n}</span>
