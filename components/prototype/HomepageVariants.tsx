@@ -1467,7 +1467,7 @@ const useArticleDraft = (article: Article, lang: Lang) => {
       description: field("description"),
       lead: field("lead"),
       sections: text.sections
-        .map((_, i) => ({ heading: field(`h${i}`), text: field(`b${i}`).split(/\n+/).map((l) => l.trim()).filter(Boolean).join("\n\n") }))
+        .map((_, i) => ({ heading: field(`h${i}`), text: bodyText(ref.current?.querySelector<HTMLElement>(`[data-f="b${i}"]`)) }))
         .filter((x) => x.heading || x.text),
     };
   };
@@ -1493,6 +1493,137 @@ const useArticleDraft = (article: Article, lang: Lang) => {
     edit ? { "data-f": k, contentEditable: true, suppressContentEditableWarning: true, onInput: changed, spellCheck: true } : {};
   return { edit, text, gen, status, descLength, ref, field, addSection };
 };
+
+/* An article section's text: paragraphs split by a blank line. A
+   paragraph "[graafi]" is the theme figure, paragraphs opening "1. " make
+   one numbered list, and "[label](https://…)" is a source link (owner,
+   2026-11-29). */
+const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+const LIST_ITEM = /^\d+\.\s+/;
+type Block = { kind: "p"; text: string } | { kind: "list"; items: string[] } | { kind: "figure" };
+const blocks = (text: string): Block[] =>
+  text.split("\n\n").reduce<Block[]>((out, para) => {
+    const last = out[out.length - 1];
+    if (para.trim() === "[graafi]") out.push({ kind: "figure" });
+    else if (LIST_ITEM.test(para) && last?.kind === "list") last.items.push(para.replace(LIST_ITEM, ""));
+    else if (LIST_ITEM.test(para)) out.push({ kind: "list", items: [para.replace(LIST_ITEM, "")] });
+    else out.push({ kind: "p", text: para });
+    return out;
+  }, []);
+
+// A paragraph with its source links.
+const Inline = ({ text }: { text: string }) => {
+  const parts: ReactNode[] = [];
+  let at = 0;
+  for (const m of Array.from(text.matchAll(LINK))) {
+    parts.push(text.slice(at, m.index));
+    parts.push(
+      <a key={m.index} href={m[2]} target="_blank" rel="noopener" data-track="source" data-track-place={m[1]} className="doc-link">{m[1]}</a>,
+    );
+    at = m.index! + m[0].length;
+  }
+  parts.push(text.slice(at));
+  return <>{parts}</>;
+};
+
+/* Writing mode's reverse of `blocks`: the edited section back to its text,
+   so links, the figure and the list survive a save. */
+const bodyText = (el: HTMLElement | null | undefined): string => {
+  if (!el) return "";
+  const lines: string[] = [];
+  let line = "";
+  const flush = () => {
+    if (line.trim()) lines.push(line.trim());
+    line = "";
+  };
+  const walk = (n: Node) => {
+    if (n.nodeType === Node.TEXT_NODE) {
+      line += n.textContent;
+      return;
+    }
+    if (!(n instanceof HTMLElement) || n.dataset.skip !== undefined) return;
+    if (n.dataset.embed) {
+      flush();
+      lines.push(`[${n.dataset.embed}]`);
+      return;
+    }
+    if (n.tagName === "BR") return flush();
+    if (n.tagName === "A") {
+      line += `[${n.textContent}](${n.getAttribute("href")})`;
+      return;
+    }
+    const block = /^(P|DIV|LI|OL|UL|FIGURE)$/.test(n.tagName);
+    if (block) flush();
+    if (n.tagName === "LI") line += `${Array.from(n.parentElement!.children).filter((x) => x.tagName === "LI").indexOf(n) + 1}. `;
+    n.childNodes.forEach(walk);
+    if (block) flush();
+  };
+  el.childNodes.forEach(walk);
+  flush();
+  return lines.join("\n\n");
+};
+
+/* How many of the 10 yrittäjyys answers named each of the 39 candidates,
+   most named first (the 2026-11-18 Helsinki Round: 5 questions × 2
+   wordings per AI; counted 2026-11-29, reproduces 15 and 10). */
+const THEME_TAIL: Record<string, number[]> = {
+  Claude: [8, 6, 6, 6, 6, 6, 5, 3, 2, 2, 1, 1, 1, 1, 1, ...Array(24).fill(0)],
+  ChatGPT: [8, 2, 2, 1, 1, 1, 1, 1, 1, 1, ...Array(29).fill(0)],
+};
+
+/* The theme figure: the elections page's big figures, counted as the
+   candidates each AI named, each over its own long tail on one shared
+   scale (owner, 2026-11-29). */
+const NamedFigures = ({ c, edit }: { c: Copy; edit: boolean }) => {
+  const q = c.elections.question;
+  return (
+    <figure data-embed="graafi" contentEditable={edit ? false : undefined} className="!my-10">
+      <Caps className="block !text-ink">{q.missedLead}</Caps>
+      <div className="mt-4 grid grid-cols-2 gap-6 sm:gap-12">
+        {q.missed.map((r) => (
+          <div key={r.ai}>
+            <p className="type-display leading-none tabular-nums">
+              <span className="text-figure">{q.of - r.n}</span>
+              <span className="text-[1.25em]"> / {q.of}</span>
+            </p>
+            <p className="mt-2 leading-snug"><b>{r.ai}</b> {c.articles.named}</p>
+            {THEME_TAIL[r.ai] && (
+              <div className="mt-6">
+                <Spread counts={THEME_TAIL[r.ai]} className="h-16 sm:h-20" shade={(i) => (THEME_TAIL[r.ai][i] > 0 ? "fill-ink" : "fill-faint")} />
+                {/* The owner's words, smaller on phones so they fit one
+                    line (owner, 2026-11-29). */}
+                <p className="mt-1 border-t border-faint pt-2 text-[0.6875rem] leading-tight text-muted sm:text-small">{c.articles.tail}</p>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </figure>
+  );
+};
+
+// A section's paragraphs, list and figure.
+const ArticleBody = ({ c, text, edit }: { c: Copy; text: string; edit: boolean }) => (
+  <>
+    {blocks(text).map((b, j) =>
+      b.kind === "figure" ? (
+        <NamedFigures key={j} c={c} edit={edit} />
+      ) : b.kind === "list" ? (
+        // Grey 01–07 on ruled rows, as the site's steps (owner, 2026-11-29).
+        <ol key={j} className="!my-8 divide-y divide-rule">
+          {b.items.map((item, k) => (
+            <li key={k} className="flex gap-4 py-3 sm:gap-6">
+              <span data-skip contentEditable={edit ? false : undefined} className="w-6 shrink-0 text-muted tabular-nums">{String(k + 1).padStart(2, "0")}</span>
+              <span><Inline text={item} /></span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p key={j}><Inline text={b.text} /></p>
+      ),
+    )}
+  </>
+);
 
 /* How voters used AI in the autumn 2026 elections abroad (owner,
    2026-11-28): a ruled block with a black caps label, two big figures each
@@ -1560,7 +1691,7 @@ const B3Articles = ({ c, lang }: { c: Copy; lang: Lang }) => {
 };
 
 /* One article (/fi/artikkelit/<frame words>; ticket 26): back to the hub,
-   the title, the byline with the date, the AI-use block, the lead, the
+   the title, the byline with the date, the lead, the AI-use block, the
    sections; then Yhteystiedot. Informative, no booking button: the sales
    pages carry the offer, and Finnish Candidates dislike a hard sell (owner,
    2026-11-28). */
@@ -1587,15 +1718,17 @@ const B3Article = ({ c, lang, article }: { c: Copy; lang: Lang; article: Article
         <p className="mt-5 text-small text-muted">
           Josua Kiviranta · {c.articles.published} <time dateTime={article.published}>{showDate(lang, article.published)}</time>
         </p>
+        {/* The lead right under the title, the AI-use block after it
+            (owner, 2026-11-29). */}
+        <p {...field("lead")} className={`mt-10 text-lead ${editing}`}>{t.lead}</p>
         <div className="mt-10">
           <AiUseFacts c={c} />
         </div>
-        <p {...field("lead")} className={`mt-10 text-lead ${editing}`}>{t.lead}</p>
         {t.sections.map((s, i) => (
           <Fragment key={i}>
             <h2 {...field(`h${i}`)} className={`mt-12 mb-4 type-sub ${editing}`}>{s.heading}</h2>
             <div {...field(`b${i}`)} className={`space-y-4 leading-relaxed ${editing}`}>
-              {s.text.split("\n\n").map((p, j) => <p key={j}>{p}</p>)}
+              <ArticleBody c={c} text={s.text} edit={edit} />
             </div>
           </Fragment>
         ))}

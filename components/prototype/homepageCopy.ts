@@ -84,7 +84,7 @@ export type Copy = {
      labels the articles not yet in this language. The articles themselves
      are in components/articles.ts. */
   navArticlesPage: string;
-  articles: { headTitle: string; title: string; lead: string; published: string; inFinnish: string };
+  articles: { headTitle: string; title: string; lead: string; published: string; inFinnish: string; named: string; tail: string };
   /* How voters used AI in the autumn 2026 elections abroad (owner,
      2026-11-28: a neutral opening that recurs on the site's pages). Each
      figure carries its source and date (page-writing rules, rule 6);
@@ -249,6 +249,8 @@ export const COPY: Record<Lang, Copy> = {
       lead: "Josua Kiviranta writes on how AI finds and names candidates and companies, from measured data.",
       published: "Published",
       inFinnish: "In Finnish",
+      named: "named",
+      tail: "Mentions per candidate",
     },
     aiUse: {
       label: "AI helping voters learn about parties and candidates",
@@ -415,6 +417,8 @@ export const COPY: Record<Lang, Copy> = {
       lead: "Josua Kiviranta kirjoittaa siitä, miten tekoäly löytää ja mainitsee ehdokkaita ja yrityksiä, mitatun aineiston pohjalta.",
       published: "Julkaistu",
       inFinnish: "Suomeksi",
+      named: "mainitsi",
+      tail: "Yksittäisten ehdokkaiden maininnat",
     },
     aiUse: {
       label: "Tekoäly äänestäjän apuna puolueisiin ja ehdokkaisiin tutustumisessa",
@@ -581,6 +585,8 @@ export const COPY: Record<Lang, Copy> = {
       lead: "Josua Kiviranta scrive di come l’IA trova e nomina candidati e aziende, sulla base di dati misurati.",
       published: "Pubblicato",
       inFinnish: "In finlandese",
+      named: "ha nominato",
+      tail: "Menzioni dei singoli candidati",
     },
     aiUse: {
       label: "L’IA come aiuto agli elettori per conoscere partiti e candidati",
