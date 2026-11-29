@@ -84,7 +84,7 @@ export type Copy = {
      labels the articles not yet in this language. The articles themselves
      are in components/articles.ts. */
   navArticlesPage: string;
-  articles: { headTitle: string; title: string; lead: string; published: string; inFinnish: string; named: string; tail: string };
+  articles: { headTitle: string; title: string; lead: string; published: string; inFinnish: string; named: string; tail: string; none: string; figureSource: string };
   /* How voters used AI in the autumn 2026 elections abroad (owner,
      2026-11-28: a neutral opening that recurs on the site's pages). Each
      figure carries its source and date (page-writing rules, rule 6);
@@ -250,10 +250,12 @@ export const COPY: Record<Lang, Copy> = {
       published: "Published",
       inFinnish: "In Finnish",
       named: "named",
-      tail: "Mentions per candidate",
+      tail: "Mentions per candidate in 10 answers",
+      none: "{n} candidates: no mention",
+      figureSource: "Own measurement, November 2026 · 20 questions · Helsinki electoral district",
     },
     aiUse: {
-      label: "AI helping voters learn about parties and candidates",
+      label: "Voters use AI",
       figures: [
         { n: "46 %", text: "of Israeli voters used AI to learn about parties and candidates or to help them choose, in the Knesset election of October 2026.", source: { label: "Bar-Ilan University, October 2026", href: "https://www.jwire.com.au/israeli-voters-ask-ai-how-to-vote-but-few-trust-the-answers/" } },
         { n: "8–40 %", text: "of US adults looked for election information with AI before the 2026 midterms, depending on how the question was asked.", source: { label: "Princeton University, November 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
@@ -418,10 +420,12 @@ export const COPY: Record<Lang, Copy> = {
       published: "Julkaistu",
       inFinnish: "Suomeksi",
       named: "mainitsi",
-      tail: "Yksittäisten ehdokkaiden maininnat",
+      tail: "Maininnat ehdokasta kohden 10 vastauksessa",
+      none: "{n} ehdokasta: ei mainintaa",
+      figureSource: "Oma mittaus, marraskuu 2026 · 20 kysymystä · Helsingin vaalipiiri",
     },
     aiUse: {
-      label: "Tekoäly äänestäjän apuna puolueisiin ja ehdokkaisiin tutustumisessa",
+      label: "Äänestäjät käyttävät tekoälyä",
       figures: [
         { n: "46 %", text: "israelilaisista äänestäjistä käytti tekoälyä tutustuakseen puolueisiin ja ehdokkaisiin tai valintansa tueksi lokakuun 2026 parlamenttivaaleissa.", source: { label: "Bar-Ilanin yliopisto, lokakuu 2026", href: "https://www.jwire.com.au/israeli-voters-ask-ai-how-to-vote-but-few-trust-the-answers/" } },
         { n: "8–40 %", text: "yhdysvaltalaisista aikuisista haki tekoälyltä vaalitietoa ennen vuoden 2026 välivaaleja, kysymystavasta riippuen.", source: { label: "Princetonin yliopisto, marraskuu 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
@@ -586,10 +590,12 @@ export const COPY: Record<Lang, Copy> = {
       published: "Pubblicato",
       inFinnish: "In finlandese",
       named: "ha nominato",
-      tail: "Menzioni dei singoli candidati",
+      tail: "Menzioni per candidato in 10 risposte",
+      none: "{n} candidati: nessuna menzione",
+      figureSource: "Misurazione propria, novembre 2026 · 20 domande · circoscrizione di Helsinki",
     },
     aiUse: {
-      label: "L’IA come aiuto agli elettori per conoscere partiti e candidati",
+      label: "Gli elettori usano l’IA",
       figures: [
         { n: "46 %", text: "degli elettori israeliani ha usato l’IA per conoscere partiti e candidati o per scegliere, nelle elezioni della Knesset di ottobre 2026.", source: { label: "Università Bar-Ilan, ottobre 2026", href: "https://www.jwire.com.au/israeli-voters-ask-ai-how-to-vote-but-few-trust-the-answers/" } },
         { n: "8–40 %", text: "degli adulti statunitensi ha cercato informazioni elettorali con l’IA prima delle elezioni di metà mandato 2026, a seconda di come è stata posta la domanda.", source: { label: "Università di Princeton, novembre 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },

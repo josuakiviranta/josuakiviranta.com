@@ -39,28 +39,29 @@ export const ARTICLES: Article[] = [
     draft: true,
     text: {
       // The owner's text, written on the page in writing mode (ticket 26,
-      // sessions 24–25); copied from the map's drafts/message-fi.json.
+      // sessions 24–25) and edited after the Fable 5.1 review (owner,
+      // 2026-11-29); kept in step with the map's drafts/message-fi.json.
       fi: {
         "slug": "ehdokkaan-nakyvyys-tekoalyn-vastauksissa",
         "title": "Eduskuntavaalit 2027: ehdokkaan näkyvyys tekoälyn vastauksissa",
         "description": "Josua Kiviranta: vaaliehdokkaan näkyvyys tekoälyn vastauksissa eduskuntavaaleissa 2027. Miten ChatGPT ja Claude löytävät ehdokkaat ja mitä äänestäjä näkee.",
-        "lead": "Viestisi ei tavoita äänestäjää, jos tekoäly ei löydä sitä. Löydettävyyttä voidaan parantaa, kun tiedetään, miten tekoälyt hakevat tietoa ja analysoidaan tekoälyn antamia vastauksia. Se, että löydät itsesi tekoälyn vastauksista, ei vielä kerro, että myös äänestäjä löytää sinut.",
+        "lead": "Viestisi ei tavoita äänestäjää, jos tekoäly ei löydä sitä. Löydettävyyttä voi parantaa, kun tietää, miten tekoäly hakee tietoa, ja mittaa, mitä se vastaa äänestäjälle. Se, että löydät itsesi tekoälyn vastauksista, ei vielä kerro, että myös äänestäjä löytää sinut.",
         "sections": [
           {
             "heading": "Et todennäköisesti näy tekoälyn vastauksissa niin usein kuin luulet",
-            "text": "Moni ehdokas on kokeillut, miten näkyy tekoälyn vastauksissa. Saatu kuva omasta tilanteesta voi kuitenkin poiketa siitä, mitä äänestäjä näkee. Tämä johtuu siitä, että tekoälyn tarjoajat tunnistavat käyttäjän ja tallentavat oletusarvoisesti tietoja käyttäjän aikaisemmista keskusteluista, joihin tulevat vastaukset perustuvat ([OpenAI: marraskuu 2026](https://help.openai.com/en/articles/8590148-memory-faq)).\n\nOlet saattanut jo käyttää ChatGPT:tä, Claudea tai vastaavaa tekstien kirjoittamiseen ja tiedon etsimiseen. Tämä myös tarkoittaa, että palvelun tarjoaja on tallentanut sinusta tekoälyä varten profiilin, joka ohjaa tekoälyn vastauksia.\n\nÄänestäjille tekoäly nimeää sinut vain, jos se löytää sinut ja viestisi internetistä. Positiivinen asia on, että löydettävyyttäsi tekoälyn hauissa voidaan parantaa. Ensin on kuitenkin hyödyllistä ymmärtää, miten tekoäly nimeää ehdokkaita tavalliselle äänestäjälle."
+            "text": "Moni ehdokas on itse kokeillut, miten näkyy tekoälyn vastauksissa. Oma kokeilu voi kuitenkin antaa eri kuvan kuin se, mitä äänestäjä näkee. ChatGPT, Claude ja vastaavat palvelut tallentavat oletusarvoisesti tietoja käyttäjän aiemmista keskusteluista ja käyttävät niitä myöhemmissä vastauksissa ([OpenAI, marraskuu 2026](https://help.openai.com/en/articles/8590148-memory-faq)). Jos olet käyttänyt tekoälyä tekstien kirjoittamiseen tai tiedon etsimiseen, se tietää jo, kuka olet. Siksi näet itsesi vastauksissa useammin kuin äänestäjä, jolle olet tuntematon.\n\nÄänestäjille tekoäly nimeää sinut vain, jos se löytää sinut ja viestisi internetistä. Hyvä puoli on, että löydettävyyttä voi parantaa. Seuraava esimerkki näyttää, mitä äänestäjä näkee, ja sen jälkeen, miten vastaus syntyy."
           },
           {
-            "heading": "Esimerkki: yrittäjyyttä ajavien ehdokkaiden näkyvyys Helsingin vaalipiirissä",
-            "text": "Yrittäjyys on Helsingin vaalipiirin ehdokkaiden yleisin teema eduskuntavaaleissa 2027. 39 ehdokasta nostaa sen esiin nettisivuillaan tämän artikkelin kirjoitushetkellä. Kysyin 20 kysymystä yrittäjyyttä ajavista ehdokkaista nimeämättä ehdokkaita.\n\n[graafi]"
+            "heading": "Esimerkki: yrittäjyys Helsingin vaalipiirissä",
+            "text": "Yrittäjyys on Helsingin vaalipiirin ehdokkaiden yleisin teema eduskuntavaaleissa 2027. Marraskuussa 2026 sen nosti esiin nettisivuillaan 39 ehdokasta.\n\nEsitin ChatGPT:lle ja Claudelle yhteensä 20 kysymystä yrittäjyyttä ajavista ehdokkaista: kummallekin samat viisi kysymystä kahdella eri sanamuodolla. Kysymyksissä ei mainittu yhtään nimeä. Kumpikaan tekoäly ei myöskään tiennyt, kuka kysyy. Käytin niitä ilman muistia ja aiempia keskusteluja, joten niillä ei ollut tietoa minusta eikä työstäni. Vastaukset näyttävät siis, mitä tekoäly kertoo, kun kysyjä on sille tuntematon. Sama pätee muihin teemoihin ja vaalipiireihin: tekoäly nimeää ne, jotka se löytää.\n\n[graafi]\n\nClaude nimesi vastauksissaan 15 ehdokasta 39:stä, ChatGPT 10. Maininnat kasautuvat muutamalle: ChatGPT:n vastauksissa yksi ehdokas sai eniten mainintoja, muut yhden tai kaksi. Yli puolta yrittäjyyttä ajavista ehdokkaista kumpikaan ei nimennyt kertaakaan."
           },
           {
             "heading": "Miten tekoäly nimeää ehdokkaita äänestäjän kysymykseen?",
-            "text": "Kun äänestäjä etsii tietoa, tekoäly muodostaa kysymyksen avainsanoista useita hakukyselyjä. Tämän jälkeen se päättelee, mitkä löydetyistä sivuista vastaavat kysymykseen. Yksi kysymys voi johtaa useaan hakukierrokseen, ja luettavana voi olla monia kymmeniä sivuja, joista tekoäly lukee vain osia ja tiivistelmiä. Lopulta tekoäly tiivistää tämän tiedon mosaiikin yhteen luettavaan vastaukseen.\n\nVastaukseen vaikuttavat tekijät:\n\n1. Mikä tekoäly vastaa (esimerkiksi ChatGPT tai Claude).\n\n2. Mitä tekoäly on tallentanut äänestäjästä aiemmista keskusteluista.\n\n3. Äänestäjän kysymyksen avainsanat.\n\n4. Tekoälyn käyttämä hakukone.\n\n5. Näkyykö nimesi sivuilla, jotka tekoäly löytää.\n\n6. Vastaako viestisi äänestäjän kysymykseen.\n\n7. Kilpailijoidesi näkyvyys, joka voi mennä sinun näkyvyytesi edelle."
+            "text": "Kun äänestäjä etsii tietoa, tekoäly muodostaa kysymyksen avainsanoista useita hakukyselyjä. Tämän jälkeen se päättelee, mitkä löydetyistä sivuista vastaavat kysymykseen. Yksi kysymys voi käynnistää useita hakuja, ja tekoäly voi käydä läpi kymmeniä sivuja, joista se lukee vain otteita. Lopuksi se kokoaa palasista yhden vastauksen.\n\nVastaukseen vaikuttavat tekijät:\n\n1. Mikä tekoäly vastaa (esimerkiksi ChatGPT tai Claude).\n\n2. Mitä tekoäly on tallentanut äänestäjästä aiemmista keskusteluista.\n\n3. Äänestäjän kysymyksen avainsanat.\n\n4. Tekoälyn käyttämä hakukone (eri palveluilla eri hakukone).\n\n5. Näkyykö nimesi sivuilla, jotka tekoäly löytää.\n\n6. Vastaako viestisi äänestäjän kysymykseen.\n\n7. Kilpailijoidesi näkyvyys, joka voi mennä sinun näkyvyytesi edelle."
           },
           {
-            "heading": "Hyvä viesti ei yksin riitä",
-            "text": "Tekoälyn kautta viestisi tavoittaa äänestäjän vain, jos tekoäly löytää sen internetistä. Se, löytääkö tekoäly viestisi, on mitattavissa jo ennen vaalipäivää 18.4.2027. Mittausten perusteella myös tiedetään, miten näkyvyyttäsi voidaan nostaa."
+            "heading": "Näkyvyys on mitattavissa ennen vaalipäivää",
+            "text": "Tekoälyn kautta viestisi tavoittaa äänestäjän vain, jos tekoäly löytää sen internetistä. Käytännössä se tarkoittaa, että viestisi on omalla sivullasi selkeänä tekstinä ja samoilla sanoilla, joilla äänestäjä kysyy. Se, löytääkö tekoäly viestisi, on mitattavissa jo ennen vaalipäivää 18.4.2027. Mittaus kertoo myös, miten näkyvyyttäsi voi nostaa."
           }
         ]
       },
