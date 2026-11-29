@@ -1522,7 +1522,7 @@ const Inline = ({ text }: { text: string }) => {
   let at = 0;
   for (const m of Array.from(text.matchAll(LINK))) {
     parts.push(text.slice(at, m.index));
-    const link = <a href={m[3]} target="_blank" rel="noopener" data-track="source" data-track-place={trackWord(m[2])} className="doc-link">{m[2]}</a>;
+    const link = <a href={m[3]} target="_blank" rel="noopener noreferrer" data-track="source" data-track-place={trackWord(m[2])} className="doc-link">{m[2]}</a>;
     // A source in brackets is grey, as the opening block's sources (owner,
     // 2026-11-29).
     parts.push(<span key={m.index} className={m[1] && m[4] ? "text-muted" : undefined}>{m[1]}{link}{m[4]}</span>);
@@ -1643,7 +1643,7 @@ const ArticleBody = ({ c, text, edit }: { c: Copy; text: string; edit: boolean }
 export const AiUseFacts = ({ c }: { c: Copy }) => {
   const a = c.aiUse;
   const Source = ({ s }: { s: { label: string; href: string } }) => (
-    <a href={s.href} target="_blank" rel="noopener" data-track="source" data-track-place={trackWord(s.label)} className="doc-link text-small text-muted">{s.label}</a>
+    <a href={s.href} target="_blank" rel="noopener noreferrer" data-track="source" data-track-place={trackWord(s.label)} className="doc-link text-small text-muted">{s.label}</a>
   );
   return (
     <aside data-track-section="ai-use" className="border-y border-rule py-8 sm:py-10">
