@@ -1630,9 +1630,10 @@ const ArticleBody = ({ c, text, edit }: { c: Copy; text: string; edit: boolean }
 );
 
 /* How voters used AI in the autumn 2026 elections abroad (owner,
-   2026-11-28): a ruled block with a black caps label, two big figures each
+   2026-11-28): a ruled block with a black caps label, big figures each
    over its line and its source, and the line on Finland (its source link
-   dropped by the owner, 2026-11-28). Meant to recur on
+   dropped by the owner, 2026-11-28). Israel's figure was dropped: no
+   reliable source (owner, 2026-11-29). Meant to recur on
    the site's pages; the words are `aiUse`. */
 export const AiUseFacts = ({ c }: { c: Copy }) => {
   const a = c.aiUse;

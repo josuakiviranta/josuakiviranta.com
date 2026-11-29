@@ -258,7 +258,6 @@ export const COPY: Record<Lang, Copy> = {
     aiUse: {
       label: "Voters use AI",
       figures: [
-        { n: "46 %", text: "of Israeli voters used AI to learn about parties and candidates or to help them choose, in the Knesset election of October 2026.", source: { label: "Bar-Ilan University, October 2026", href: "https://www.jwire.com.au/israeli-voters-ask-ai-how-to-vote-but-few-trust-the-answers/" } },
         { n: "8–40 %", text: "of US adults looked for election information with AI before the 2026 midterms, depending on how the question was asked.", source: { label: "Princeton University, November 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
       ],
       closing: "Finland votes on 18 April 2027. When a voter asks AI, the answer is built from what AI finds online.",
@@ -429,7 +428,6 @@ export const COPY: Record<Lang, Copy> = {
     aiUse: {
       label: "Äänestäjät käyttävät tekoälyä",
       figures: [
-        { n: "46 %", text: "israelilaisista äänestäjistä käytti tekoälyä tutustuakseen puolueisiin ja ehdokkaisiin tai valintansa tueksi lokakuun 2026 parlamenttivaaleissa.", source: { label: "Bar-Ilanin yliopisto, lokakuu 2026", href: "https://www.jwire.com.au/israeli-voters-ask-ai-how-to-vote-but-few-trust-the-answers/" } },
         { n: "8–40 %", text: "yhdysvaltalaisista aikuisista haki tekoälyltä vaalitietoa ennen vuoden 2026 välivaaleja, kysymystavasta riippuen.", source: { label: "Princetonin yliopisto, marraskuu 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
       ],
       closing: "Suomessa äänestetään 18.4.2027. Kun äänestäjä kysyy tekoälyltä, vastaus rakentuu siitä, mitä tekoäly löytää verkosta.",
@@ -600,7 +598,6 @@ export const COPY: Record<Lang, Copy> = {
     aiUse: {
       label: "Gli elettori usano l’IA",
       figures: [
-        { n: "46 %", text: "degli elettori israeliani ha usato l’IA per conoscere partiti e candidati o per scegliere, nelle elezioni della Knesset di ottobre 2026.", source: { label: "Università Bar-Ilan, ottobre 2026", href: "https://www.jwire.com.au/israeli-voters-ask-ai-how-to-vote-but-few-trust-the-answers/" } },
         { n: "8–40 %", text: "degli adulti statunitensi ha cercato informazioni elettorali con l’IA prima delle elezioni di metà mandato 2026, a seconda di come è stata posta la domanda.", source: { label: "Università di Princeton, novembre 2026", href: "https://elections.citp.princeton.edu/2026/11/09/what-does-chatgpt-say-about-the-election-it-depends-on-whos-asking/" } },
       ],
       closing: "La Finlandia vota il 18 aprile 2027. Quando un elettore chiede all’IA, la risposta nasce da ciò che l’IA trova in rete.",
