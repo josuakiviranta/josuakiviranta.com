@@ -84,7 +84,7 @@ export type Copy = {
      labels the articles not yet in this language. The articles themselves
      are in components/articles.ts. */
   navArticlesPage: string;
-  articles: { headTitle: string; title: string; lead: string; published: string; inFinnish: string; named: string; tail: string; none: string; figureSource: string };
+  articles: { headTitle: string; headDescription: string; title: string; lead: string; published: string; inFinnish: string; named: string; tail: string; none: string; figureSource: string };
   /* How voters used AI in the autumn 2026 elections abroad (owner,
      2026-11-28: a neutral opening that recurs on the site's pages). Each
      figure carries its source and date (page-writing rules, rule 6);
@@ -246,7 +246,8 @@ export const COPY: Record<Lang, Copy> = {
     articles: {
       headTitle: "Articles: visibility in AI answers",
       title: "Articles",
-      lead: "Josua Kiviranta writes on how AI finds and names candidates and companies, from measured data.",
+      headDescription: "Josua Kiviranta writes on how AI finds and names companies and individuals, from measured data.",
+      lead: "I write on how AI finds and names companies and individuals, from measured data.",
       published: "Published",
       inFinnish: "In Finnish",
       named: "named",
@@ -416,7 +417,8 @@ export const COPY: Record<Lang, Copy> = {
     articles: {
       headTitle: "Artikkelit: näkyvyys tekoälyn vastauksissa",
       title: "Artikkelit",
-      lead: "Josua Kiviranta kirjoittaa siitä, miten tekoäly löytää ja mainitsee ehdokkaita ja yrityksiä, mitatun aineiston pohjalta.",
+      headDescription: "Josua Kiviranta kirjoittaa, miten tekoäly löytää ja mainitsee yrityksiä ja yksittäisiä henkilöitä, mitatun aineiston pohjalta.",
+      lead: "Kirjoitan, miten tekoäly löytää ja mainitsee yrityksiä ja yksittäisiä henkilöitä, mitatun aineiston pohjalta.",
       published: "Julkaistu",
       inFinnish: "Suomeksi",
       named: "mainitsi",
@@ -586,7 +588,8 @@ export const COPY: Record<Lang, Copy> = {
     articles: {
       headTitle: "Articoli: visibilità nelle risposte dell’IA",
       title: "Articoli",
-      lead: "Josua Kiviranta scrive di come l’IA trova e nomina candidati e aziende, sulla base di dati misurati.",
+      headDescription: "Josua Kiviranta scrive di come l’IA trova e nomina aziende e singole persone, sulla base di dati misurati.",
+      lead: "Scrivo di come l’IA trova e nomina aziende e singole persone, sulla base di dati misurati.",
       published: "Pubblicato",
       inFinnish: "In finlandese",
       named: "ha nominato",

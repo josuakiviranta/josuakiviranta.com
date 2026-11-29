@@ -163,7 +163,7 @@ export const SiteHead = ({ lang, path, article }: { lang: Lang; path: PagePath; 
     "/services-and-prices": `${c.services.headTitle} — Josua Kiviranta`,
     "/articles": `${c.articles.headTitle} — Josua Kiviranta`,
   }[path];
-  const description = { "/": SEARCH_DESCRIPTION[lang], "/privacy": c.privacy.intro, "/finnish-elections-2027": c.elections.lead, "/services-and-prices": c.services.lead, "/articles": c.articles.lead }[path];
+  const description = { "/": SEARCH_DESCRIPTION[lang], "/privacy": c.privacy.intro, "/finnish-elections-2027": c.elections.lead, "/services-and-prices": c.services.lead, "/articles": c.articles.headDescription }[path];
   const t = article?.text[lang];
   // Each language's address of this page; an article only where written.
   const addresses = LANGS.flatMap((l) => {
