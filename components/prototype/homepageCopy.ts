@@ -84,7 +84,7 @@ export type Copy = {
      labels the articles not yet in this language. The articles themselves
      are in components/articles.ts. */
   navArticlesPage: string;
-  articles: { headTitle: string; headDescription: string; title: string; lead: string; published: string; inFinnish: string; named: string; tail: string; none: string; figureSource: string };
+  articles: { headTitle: string; headDescription: string; title: string; lead: string; published: string; inFinnish: string; named: string; tail: string; none: string };
   /* How voters used AI in the autumn 2026 elections abroad (owner,
      2026-11-28: a neutral opening that recurs on the site's pages). Each
      figure carries its source and date (page-writing rules, rule 6);
@@ -253,7 +253,6 @@ export const COPY: Record<Lang, Copy> = {
       named: "named",
       tail: "Mentions per candidate in 10 answers",
       none: "{n} candidates: no mention",
-      figureSource: "Own measurement, November 2026 · 20 questions · Helsinki electoral district",
     },
     aiUse: {
       label: "Voters use AI",
@@ -423,7 +422,6 @@ export const COPY: Record<Lang, Copy> = {
       named: "mainitsi",
       tail: "Maininnat ehdokasta kohden 10 vastauksessa",
       none: "{n} ehdokasta: ei mainintaa",
-      figureSource: "Oma mittaus, marraskuu 2026 · 20 kysymystä · Helsingin vaalipiiri",
     },
     aiUse: {
       label: "Äänestäjät käyttävät tekoälyä",
@@ -593,7 +591,6 @@ export const COPY: Record<Lang, Copy> = {
       named: "ha nominato",
       tail: "Menzioni per candidato in 10 risposte",
       none: "{n} candidati: nessuna menzione",
-      figureSource: "Misurazione propria, novembre 2026 · 20 domande · circoscrizione di Helsinki",
     },
     aiUse: {
       label: "Gli elettori usano l’IA",

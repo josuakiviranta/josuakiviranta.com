@@ -1574,8 +1574,8 @@ const THEME_TAIL: Record<string, number[]> = {
 
 /* The theme figure: the elections page's big figures, counted as the
    candidates each AI named, each over its own long tail on one shared
-   scale with the top column's value, the count never named and the
-   source; stacked on phones (owner, 2026-11-29, from the Fable review). */
+   scale with the top column's value and the count never named; stacked
+   on phones (owner, 2026-11-29, from the Fable review). */
 const NamedFigures = ({ c, edit }: { c: Copy; edit: boolean }) => {
   const q = c.elections.question;
   return (
@@ -1594,13 +1594,12 @@ const NamedFigures = ({ c, edit }: { c: Copy; edit: boolean }) => {
                 <p className="mb-1 text-small text-muted tabular-nums">{Math.max(...THEME_TAIL[r.ai])} / 10</p>
                 <Spread counts={THEME_TAIL[r.ai]} className="h-[72px] sm:h-20" shade={(i) => (THEME_TAIL[r.ai][i] > 0 ? "fill-ink" : "fill-faint")} />
                 <p className="mt-1 border-t border-faint pt-2 text-small text-muted">{c.articles.tail}</p>
-                <p className="mt-1 text-right text-small text-muted">{c.articles.none.replace("{n}", String(r.n))}</p>
+                <p className="mt-1 text-small text-muted">{c.articles.none.replace("{n}", String(r.n))}</p>
               </div>
             )}
           </div>
         ))}
       </div>
-      <p className="mt-6 text-small text-muted">{c.articles.figureSource}</p>
     </figure>
   );
 };
