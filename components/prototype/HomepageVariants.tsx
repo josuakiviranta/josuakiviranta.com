@@ -11,6 +11,7 @@ import { MAP_ASPECT, MAP_PINS } from "../officeMapLabels";
 import { COPY, LANGS, type Copy, type Lang, type OfferCopy } from "./homepageCopy";
 import { ARTICLES, type Article, type ArticleText } from "../articles";
 import { pageSlug } from "../SiteHead";
+import { FABLE_TEXT } from "./articleFablePrototype";
 
 const PHONE = { display: "+358 41 524 2441", href: "tel:+358415242441" };
 /* The owner's Google Calendar booking page (owner, 2026-11-12). */
@@ -440,12 +441,12 @@ const B3Home = ({ c, go }: { c: Copy; go: (p: Page) => void }) => {
 const contactKind = (href?: string) =>
   href?.startsWith("tel:") ? "phone" : href?.startsWith("mailto:") ? "email" : href?.includes("linkedin") ? "linkedin" : "other";
 
-const ContactCentred = ({ c }: { c: Copy }) => {
+const ContactCentred = ({ c, photo = true }: { c: Copy; photo?: boolean }) => {
   const links = c.facts.filter((f) => f.href);
   return (
     <section data-track-section="contact" className="align-page">
       <h2 className="type-h2">{c.contactHeading}</h2>
-      <Photo className="mx-page mt-10 aspect-[4/5] w-40" />
+      {photo && <Photo className="mx-page mt-10 aspect-[4/5] w-40" />}
       <div className="mt-10 flex flex-col items-page gap-5 sm:flex-row sm:items-start sm:justify-page sm:gap-x-8">
         {links.map((f, i) => (
           <Fragment key={f.label}>
@@ -1574,12 +1575,12 @@ const THEME_TAIL: Record<string, number[]> = {
 /* The theme figure: the elections page's big figures, counted as the
    candidates each AI named, each over its own long tail on one shared
    scale (owner, 2026-11-29). */
-const NamedFigures = ({ c, edit }: { c: Copy; edit: boolean }) => {
+const NamedFigures = ({ c, edit, fable = false }: { c: Copy; edit: boolean; fable?: boolean }) => {
   const q = c.elections.question;
   return (
     <figure data-embed="graafi" contentEditable={edit ? false : undefined} className="!my-10">
       <Caps className="block !text-ink">{q.missedLead}</Caps>
-      <div className="mt-4 grid grid-cols-2 gap-6 sm:gap-12">
+      <div className={fable ? "mt-4 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12" : "mt-4 grid grid-cols-2 gap-6 sm:gap-12"}>
         {q.missed.map((r) => (
           <div key={r.ai}>
             <p className="type-display leading-none tabular-nums">
@@ -1589,30 +1590,34 @@ const NamedFigures = ({ c, edit }: { c: Copy; edit: boolean }) => {
             <p className="mt-2 leading-snug"><b>{r.ai}</b> {c.articles.named}</p>
             {THEME_TAIL[r.ai] && (
               <div className="mt-6">
-                <Spread counts={THEME_TAIL[r.ai]} className="h-16 sm:h-20" shade={(i) => (THEME_TAIL[r.ai][i] > 0 ? "fill-ink" : "fill-faint")} />
+                {/* PROTOTYPE (Fable): the top column's value as the scale. */}
+                {fable && <p className="mb-1 text-small text-muted tabular-nums">{Math.max(...THEME_TAIL[r.ai])} / 10</p>}
+                <Spread counts={THEME_TAIL[r.ai]} className={fable ? "h-[72px] sm:h-20" : "h-16 sm:h-20"} shade={(i) => (THEME_TAIL[r.ai][i] > 0 ? "fill-ink" : "fill-faint")} />
                 {/* The owner's words, smaller on phones so they fit one
                     line (owner, 2026-11-29). */}
-                <p className="mt-1 border-t border-faint pt-2 text-[0.6875rem] leading-tight text-muted sm:text-small">{c.articles.tail}</p>
+                <p className="mt-1 border-t border-faint pt-2 text-[0.6875rem] leading-tight text-muted sm:text-small">{fable ? "Maininnat ehdokasta kohden 20 vastauksessa" : c.articles.tail}</p>
+                {fable && <p className="mt-1 text-right text-small text-muted">{r.n} ehdokasta: ei mainintaa</p>}
               </div>
             )}
           </div>
         ))}
       </div>
+      {fable && <p className="mt-6 text-small text-muted">Oma mittaus, marraskuu 2026 · 20 kysymystä · Helsingin vaalipiiri</p>}
     </figure>
   );
 };
 
 // A section's paragraphs, list and figure.
-const ArticleBody = ({ c, text, edit }: { c: Copy; text: string; edit: boolean }) => (
+const ArticleBody = ({ c, text, edit, fable = false }: { c: Copy; text: string; edit: boolean; fable?: boolean }) => (
   <>
     {blocks(text).map((b, j) =>
       b.kind === "figure" ? (
-        <NamedFigures key={j} c={c} edit={edit} />
+        <NamedFigures key={j} c={c} edit={edit} fable={fable} />
       ) : b.kind === "list" ? (
         // Grey 01–07 on ruled rows, as the site's steps (owner, 2026-11-29).
-        <ol key={j} className="!my-8 divide-y divide-rule">
+        <ol key={j} className={fable ? "!mt-4 !mb-8" : "!my-8 divide-y divide-rule"}>
           {b.items.map((item, k) => (
-            <li key={k} className="flex gap-4 py-3 sm:gap-6">
+            <li key={k} className={fable ? "flex gap-4 py-1.5 sm:gap-6" : "flex gap-4 py-3 sm:gap-6"}>
               <span data-skip contentEditable={edit ? false : undefined} className="w-6 shrink-0 text-muted tabular-nums">{String(k + 1).padStart(2, "0")}</span>
               <span><Inline text={item} /></span>
             </li>
@@ -1630,20 +1635,20 @@ const ArticleBody = ({ c, text, edit }: { c: Copy; text: string; edit: boolean }
    over its line and its source, and the line on Finland (its source link
    dropped by the owner, 2026-11-28). Meant to recur on
    the site's pages; the words are `aiUse`. */
-export const AiUseFacts = ({ c }: { c: Copy }) => {
+export const AiUseFacts = ({ c, fable = false }: { c: Copy; fable?: boolean }) => {
   const a = c.aiUse;
   const Source = ({ s }: { s: { label: string; href: string } }) => (
     <a href={s.href} target="_blank" rel="noopener" data-track="source" data-track-place={s.label} className="doc-link text-small text-muted">{s.label}</a>
   );
   return (
     <aside data-track-section="ai-use" className="border-y border-rule py-8 sm:py-10">
-      <Caps className="block !text-ink">{a.label}</Caps>
+      <Caps className="block !text-ink">{fable ? "Äänestäjät käyttävät tekoälyä" : a.label}</Caps>
       <div className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-12">
         {a.figures.map((f) => (
-          <div key={f.n}>
+          <div key={f.n} className={fable ? "flex flex-col" : ""}>
             <p className="type-display leading-none tabular-nums text-figure">{f.n}</p>
             <p className="mt-3 leading-snug">{f.text}</p>
-            <p className="mt-2"><Source s={f.source} /></p>
+            <p className={fable ? "mt-auto pt-2" : "mt-2"}><Source s={f.source} /></p>
           </div>
         ))}
       </div>
@@ -1699,7 +1704,11 @@ const B3Article = ({ c, lang, article }: { c: Copy; lang: Lang; article: Article
   useBrowserLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
   }, [article.id]);
-  const { edit, text: t, gen, status, descLength, ref, field, addSection } = useArticleDraft(article, lang);
+  const { edit, text: draft, gen, status, descLength, ref, field, addSection } = useArticleDraft(article, lang);
+  // PROTOTYPE (session 25): `?variant=fable` shows the Fable review's text
+  // and layout; remove before shipping.
+  const fable = useRouter().query.variant === "fable" && !edit;
+  const t = fable ? { ...draft, ...FABLE_TEXT } : draft;
   const editing = edit ? "min-h-[1.5em] rounded-sm outline-none ring-1 ring-rule focus:ring-ink" : "";
   return (
     <>
@@ -1722,16 +1731,23 @@ const B3Article = ({ c, lang, article }: { c: Copy; lang: Lang; article: Article
             (owner, 2026-11-29). */}
         <p {...field("lead")} className={`mt-10 text-lead ${editing}`}>{t.lead}</p>
         <div className="mt-10">
-          <AiUseFacts c={c} />
+          <AiUseFacts c={c} fable={fable} />
         </div>
         {t.sections.map((s, i) => (
           <Fragment key={i}>
             <h2 {...field(`h${i}`)} className={`mt-12 mb-4 type-sub ${editing}`}>{s.heading}</h2>
             <div {...field(`b${i}`)} className={`space-y-4 leading-relaxed ${editing}`}>
-              <ArticleBody c={c} text={s.text} edit={edit} />
+              <ArticleBody c={c} text={s.text} edit={edit} fable={fable} />
             </div>
           </Fragment>
         ))}
+        {fable && (
+          <div className="mt-12 border-t border-rule pt-6">
+            <Link href="/articles" as={pageSlug(lang, "/articles")} scroll={false}>
+              <a className="text-small text-muted hover:text-ink">← {c.navArticlesPage}</a>
+            </Link>
+          </div>
+        )}
         {edit && (
           <button onClick={addSection} className="mt-8 text-small text-muted underline underline-offset-2 hover:text-ink">
             + Uusi väliotsikko ja kappale (tyhjennä molemmat poistaaksesi osion)
@@ -1740,8 +1756,16 @@ const B3Article = ({ c, lang, article }: { c: Copy; lang: Lang; article: Article
       </article>
 
       <Band className="!pb-0">
-        <ContactCentred c={c} />
+        <ContactCentred c={c} photo={!fable} />
       </Band>
+      {!edit && (
+        // PROTOTYPE switcher (session 25).
+        <div className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 gap-1 rounded-full border border-rule bg-white p-1 text-small shadow-lg">
+          {[["", "Nykyinen"], ["fable", "Fable 5.1"]].map(([v, label]) => (
+            <a key={v} href={v ? `?variant=${v}` : "?"} className={`rounded-full px-4 py-1.5 ${(fable ? "fable" : "") === v ? "bg-ink text-white" : "text-muted hover:text-ink"}`}>{label}</a>
+          ))}
+        </div>
+      )}
     </>
   );
 };
