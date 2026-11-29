@@ -85,8 +85,24 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://www.josuakiviranta.com/it/articoli"/>
   </url>
   <url>
+    <loc>https://www.josuakiviranta.com/articles/candidate-visibility-in-ai-answers</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.josuakiviranta.com/articles/candidate-visibility-in-ai-answers"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.josuakiviranta.com/fi/artikkelit/ehdokkaan-nakyvyys-tekoalyn-vastauksissa"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.josuakiviranta.com/it/articoli/visibilita-del-candidato-nelle-risposte-dell-ia"/>
+  </url>
+  <url>
     <loc>https://www.josuakiviranta.com/fi/artikkelit/ehdokkaan-nakyvyys-tekoalyn-vastauksissa</loc>
     <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.josuakiviranta.com/articles/candidate-visibility-in-ai-answers"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://www.josuakiviranta.com/fi/artikkelit/ehdokkaan-nakyvyys-tekoalyn-vastauksissa"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.josuakiviranta.com/it/articoli/visibilita-del-candidato-nelle-risposte-dell-ia"/>
+  </url>
+  <url>
+    <loc>https://www.josuakiviranta.com/it/articoli/visibilita-del-candidato-nelle-risposte-dell-ia</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.josuakiviranta.com/articles/candidate-visibility-in-ai-answers"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://www.josuakiviranta.com/fi/artikkelit/ehdokkaan-nakyvyys-tekoalyn-vastauksissa"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.josuakiviranta.com/it/articoli/visibilita-del-candidato-nelle-risposte-dell-ia"/>
   </url>
 </urlset>
