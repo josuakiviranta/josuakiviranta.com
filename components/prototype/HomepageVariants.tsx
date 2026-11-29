@@ -1512,12 +1512,17 @@ const blocks = (text: string): Block[] =>
   }, []);
 
 // A paragraph with its source links.
+// A label as the visit counter's word: "OpenAI, marraskuu 2026" →
+// "openai-marraskuu-2026" (pages/api/hit.ts keeps [a-z0-9-], 40 at most).
+const trackWord = (s: string) =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40).replace(/-$/, "");
+
 const Inline = ({ text }: { text: string }) => {
   const parts: ReactNode[] = [];
   let at = 0;
   for (const m of Array.from(text.matchAll(LINK))) {
     parts.push(text.slice(at, m.index));
-    const link = <a href={m[3]} target="_blank" rel="noopener" data-track="source" data-track-place={m[2]} className="doc-link">{m[2]}</a>;
+    const link = <a href={m[3]} target="_blank" rel="noopener" data-track="source" data-track-place={trackWord(m[2])} className="doc-link">{m[2]}</a>;
     // A source in brackets is grey, as the opening block's sources (owner,
     // 2026-11-29).
     parts.push(<span key={m.index} className={m[1] && m[4] ? "text-muted" : undefined}>{m[1]}{link}{m[4]}</span>);
@@ -1638,7 +1643,7 @@ const ArticleBody = ({ c, text, edit }: { c: Copy; text: string; edit: boolean }
 export const AiUseFacts = ({ c }: { c: Copy }) => {
   const a = c.aiUse;
   const Source = ({ s }: { s: { label: string; href: string } }) => (
-    <a href={s.href} target="_blank" rel="noopener" data-track="source" data-track-place={s.label} className="doc-link text-small text-muted">{s.label}</a>
+    <a href={s.href} target="_blank" rel="noopener" data-track="source" data-track-place={trackWord(s.label)} className="doc-link text-small text-muted">{s.label}</a>
   );
   return (
     <aside data-track-section="ai-use" className="border-y border-rule py-8 sm:py-10">
@@ -1733,14 +1738,14 @@ const B3Article =({ c, lang, article }: { c: Copy; lang: Lang; article: Article 
         </div>
         {t.sections.map((s, i) => (
           <Fragment key={i}>
-            <h2 {...field(`h${i}`)} className={`mt-20 mb-4 type-article-h2 sm:mt-24 ${editing}`}>{s.heading}</h2>
+            <h2 {...field(`h${i}`)} data-track-section={`article-${i + 1}`} className={`mt-20 mb-4 type-article-h2 sm:mt-24 ${editing}`}>{s.heading}</h2>
             <div {...field(`b${i}`)} className={`space-y-4 leading-relaxed ${editing}`}>
               <ArticleBody c={c} text={s.text} edit={edit} />
             </div>
           </Fragment>
         ))}
         {/* The article closes with a rule and the way back (Fable review). */}
-        <div className="mt-12 border-t border-rule pt-6">
+        <div data-track-section="article-end" className="mt-12 border-t border-rule pt-6">
           <Link href="/articles" as={pageSlug(lang, "/articles")} scroll={false}>
             <a data-track="articles-page" data-track-place="article-end" className="text-small text-muted hover:text-ink">← {c.navArticlesPage}</a>
           </Link>

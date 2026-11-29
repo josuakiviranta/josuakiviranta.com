@@ -69,16 +69,16 @@ export const ARTICLES: Article[] = [
       en: {
         "slug": "candidate-visibility-in-ai-answers",
         "title": "Finnish parliamentary elections 2027: candidate visibility in AI answers",
-        "description": "Josua Kiviranta: candidate visibility in AI answers in the 2027 Finnish parliamentary elections. How ChatGPT and Claude find candidates and what a voter sees.",
-        "lead": "Your message does not reach the voter if AI cannot find it. You can make it easier to find once you know how AI searches for information and measure what it tells the voter. Finding yourself in AI answers does not yet mean that a voter finds you too.",
+        "description": "Josua Kiviranta: candidate visibility in AI answers, Finnish parliamentary elections 2027. How ChatGPT and Claude find candidates and what a voter sees.",
+        "lead": "Your message does not reach the voter if AI cannot find it. You can make it easier to find once you know how AI searches for information and measure what it tells the voter. Finding yourself in AI answers does not in itself mean that a voter finds you too.",
         "sections": [
           {
             "heading": "You probably do not appear in AI answers as often as you think",
-            "text": "Many candidates have tested for themselves how they appear in AI answers. Your own test, however, can give a different picture from what a voter sees. ChatGPT, Claude and similar services store information from the user’s earlier conversations by default and use it in later answers ([OpenAI, November 2026](https://help.openai.com/en/articles/8590148-memory-faq)). If you have used AI to write texts or look up information, it already knows who you are. That is why you see yourself in answers more often than a voter does, to whom you are unknown.\n\nTo a voter, AI names you only if it finds you and your message online. The upside is that you can make yourself easier to find. The example below shows what a voter sees, and after that, how the answer comes about."
+            "text": "Many candidates have tested for themselves how they appear in AI answers. Your own test, however, can give a different picture from what a voter sees. ChatGPT, Claude and similar services store information from the user’s earlier conversations by default and use it in later answers ([OpenAI, November 2026](https://help.openai.com/en/articles/8590148-memory-faq)). If you have used AI for writing or to look up information, it already knows who you are. That is why you see yourself in answers more often than does a voter, to whom you are unknown.\n\nTo a voter, AI names you only if it finds you and your message online. The upside is that you can make yourself easier to find. The example below shows what a voter sees and, after that, how the answer comes about."
           },
           {
             "heading": "Example: entrepreneurship in the Helsinki electoral district",
-            "text": "Entrepreneurship is the most common theme among the Helsinki electoral district’s candidates in the 2027 Finnish parliamentary elections. In November 2026, 39 candidates featured it on their websites.\n\nFor a month I studied how ChatGPT and Claude answer voters’ questions about candidates, and went through thousands of answers. I used the AIs without memory or earlier conversations, so neither knew who was asking, and none of the questions named a candidate. The figure below is one sample from the data: I asked 20 questions about candidates who champion entrepreneurship, ten to each AI, and counted in how many answers each of the 39 candidates was mentioned.\n\n[graafi]\n\nChatGPT named 10 of the 39 candidates in its answers, Claude 15. The mentions pile up on a few: in ChatGPT’s answers, one candidate was mentioned in eight answers out of ten, the others in one or two. Of the 39 candidates who champion entrepreneurship, 21 were never named by either."
+            "text": "Entrepreneurship is the most common theme among the Helsinki electoral district’s candidates in the 2027 Finnish parliamentary elections. In November 2026, 39 candidates featured it on their websites.\n\nFor a month I studied how ChatGPT and Claude answer voters’ questions about candidates, and went through thousands of answers. I used the AIs without memory or earlier conversations, so neither knew who was asking, and none of the questions named a candidate. The figure below is one sample from the data: I asked 20 questions about candidates who champion entrepreneurship, ten to each AI, and counted in how many answers each of the 39 candidates was mentioned.\n\n[graafi]\n\nChatGPT named 10 of the 39 candidates in its answers, Claude 15. The mentions are concentrated on a few: in ChatGPT’s answers, one candidate was mentioned in eight answers out of ten, the others in one or two. Of the 39 candidates who champion entrepreneurship, 21 were never named by either."
           },
           {
             "heading": "How does AI choose the candidates it names to a voter?",
@@ -86,7 +86,7 @@ export const ARTICLES: Article[] = [
           },
           {
             "heading": "Visibility in AI answers can be measured before election day",
-            "text": "Through AI, your message reaches a voter only if AI finds it online. Whether AI finds your message can already be measured, before election day on 18 April 2027. The measurement also shows how your visibility can be raised."
+            "text": "Through AI, your message reaches a voter only if AI finds it online. Whether AI finds your message can be measured now, before election day on 18 April 2027. The measurement also shows how your visibility can be raised."
           }
         ]
       },
@@ -95,16 +95,16 @@ export const ARTICLES: Article[] = [
       it: {
         "slug": "visibilita-del-candidato-nelle-risposte-dell-ia",
         "title": "Elezioni parlamentari finlandesi 2027: la visibilità del candidato nelle risposte dell’IA",
-        "description": "Josua Kiviranta: visibilità del candidato nelle risposte dell’IA, elezioni finlandesi 2027. Come ChatGPT e Claude trovano i candidati e cosa vede l’elettore.",
+        "description": "Josua Kiviranta: visibilità del candidato nelle risposte dell’IA alle elezioni finlandesi 2027. Come ChatGPT e Claude trovano i candidati, cosa vede l’elettore.",
         "lead": "Il tuo messaggio non raggiunge l’elettore se l’IA non lo trova. Si può migliorare la propria reperibilità sapendo come l’IA cerca le informazioni e misurando che cosa risponde all’elettore. Se trovi te stesso nelle risposte dell’IA, non è detto che ti trovi anche l’elettore.",
         "sections": [
           {
             "heading": "Probabilmente non compari nelle risposte dell’IA così spesso come credi",
-            "text": "Molti candidati hanno provato di persona a vedere come compaiono nelle risposte dell’IA. La prova fatta da sé, però, può dare un’immagine diversa da quella che vede l’elettore. ChatGPT, Claude e i servizi analoghi salvano per impostazione predefinita informazioni dalle conversazioni precedenti dell’utente e le usano nelle risposte successive ([OpenAI, novembre 2026](https://help.openai.com/en/articles/8590148-memory-faq)). Se hai usato l’IA per scrivere testi o cercare informazioni, l’IA sa già chi sei. Per questo ti vedi nelle risposte più spesso di quanto ti veda un elettore per cui sei uno sconosciuto.\n\nAll’elettore l’IA ti nomina solo se trova te e il tuo messaggio in rete. Il lato positivo è che la reperibilità si può migliorare. L’esempio che segue mostra che cosa vede l’elettore e, subito dopo, come nasce la risposta."
+            "text": "Molti candidati hanno provato di persona a vedere come compaiono nelle risposte dell’IA. La prova fatta da sé, però, può dare un’immagine diversa da quella che vede l’elettore. ChatGPT, Claude e i servizi analoghi salvano per impostazione predefinita informazioni dalle conversazioni precedenti dell’utente e le usano nelle risposte successive ([OpenAI, novembre 2026](https://help.openai.com/en/articles/8590148-memory-faq)). Se hai usato l’IA per scrivere testi o cercare informazioni, l’IA sa già chi sei. Per questo ti vedi nelle risposte più spesso di quanto ti veda un elettore per cui sei uno sconosciuto.\n\nAll’elettore l’IA ti nomina solo se trova te e il tuo messaggio in rete. Il lato positivo è che la reperibilità si può migliorare. L’esempio che segue mostra che cosa vede l’elettore e poi come nasce la risposta."
           },
           {
             "heading": "Esempio: l’imprenditorialità nella circoscrizione di Helsinki",
-            "text": "L’imprenditorialità è il tema più comune tra i candidati della circoscrizione di Helsinki alle elezioni parlamentari finlandesi 2027. A novembre 2026 lo mettevano in evidenza sulle proprie pagine 39 candidati.\n\nPer un mese ho studiato come ChatGPT e Claude rispondono alle domande degli elettori sui candidati e ho esaminato migliaia di risposte. Ho usato le IA senza memoria e senza conversazioni precedenti, quindi nessuna delle due sapeva chi stesse chiedendo, e nelle domande non compariva il nome di alcun candidato. La figura qui sotto è un campione dei dati: ho posto 20 domande sui candidati che promuovono l’imprenditorialità, dieci a ciascuna IA, e ho contato in quante risposte veniva menzionato ciascuno dei 39 candidati.\n\n[graafi]\n\nNelle sue risposte ChatGPT ha nominato 10 candidati su 39, Claude 15. Le menzioni si concentrano su pochi: nelle risposte di ChatGPT un candidato è stato menzionato in otto risposte su dieci, gli altri in una o due. Dei 39 candidati che promuovono l’imprenditorialità, 21 non sono stati nominati nemmeno una volta da nessuna delle due."
+            "text": "L’imprenditorialità è il tema più comune tra i candidati della circoscrizione di Helsinki alle elezioni parlamentari finlandesi 2027. A novembre 2026 erano 39 i candidati a metterlo in evidenza sul proprio sito.\n\nPer un mese ho studiato come ChatGPT e Claude rispondono alle domande degli elettori sui candidati e ho esaminato migliaia di risposte. Ho usato le IA senza memoria e senza conversazioni precedenti, quindi nessuna delle due sapeva chi stesse chiedendo, e nelle domande non compariva il nome di alcun candidato. La figura qui sotto è un campione dei dati: ho posto 20 domande sui candidati che promuovono l’imprenditorialità, dieci a ciascuna IA, e ho contato in quante risposte veniva menzionato ciascuno dei 39 candidati.\n\n[graafi]\n\nNelle sue risposte ChatGPT ha nominato 10 candidati su 39, Claude 15. Le menzioni si concentrano su pochi: nelle risposte di ChatGPT un candidato è stato menzionato in otto risposte su dieci, gli altri in una o due. Dei 39 candidati che promuovono l’imprenditorialità, 21 non sono stati nominati nemmeno una volta da nessuna delle due."
           },
           {
             "heading": "Come sceglie l’IA i candidati che nomina all’elettore?",
@@ -112,7 +112,7 @@ export const ARTICLES: Article[] = [
           },
           {
             "heading": "La visibilità nelle risposte dell’IA si può misurare prima del giorno delle elezioni",
-            "text": "Attraverso l’IA il tuo messaggio raggiunge l’elettore solo se l’IA lo trova in rete. Che l’IA trovi o no il tuo messaggio si può misurare già prima del giorno delle elezioni, il 18 aprile 2027. La misurazione dice anche come aumentare la tua visibilità."
+            "text": "Attraverso l’IA il tuo messaggio raggiunge l’elettore solo se l’IA lo trova in rete. Se l’IA trovi o meno il tuo messaggio si può misurare già prima del giorno delle elezioni, il 18 aprile 2027. La misurazione dice anche come aumentare la tua visibilità."
           }
         ]
       },
