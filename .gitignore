@@ -49,3 +49,6 @@ cv/*.out
 cv/*.synctex.gz
 cv/cv-elias-ylonen.pdf
 cv/CV-Josua-Kiviranta-8.pdf
+
+# Claude Code worktrees and session files
+.claude/

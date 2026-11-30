@@ -1267,7 +1267,9 @@ const VisibilitySection = ({ c }: { c: Copy }) => {
    how many each AI left out, the main page's election example as it is, the candidates'
    offer, independence, then Yhteystiedot. Laid out like Home's sales
    section. */
-const B3Elections = ({ c }: { c: Copy }) => {
+const B3Elections = ({ c, lang }: { c: Copy; lang: Lang }) => {
+  // The first article, on the measurement this page shows (ticket 23).
+  const electionsArticle = ARTICLES.find((a) => a.id === "message");
   // Opened from the main page's link, start at the top at once: the page's
   // smooth scrolling would pass every section on the way up, and the visit
   // counter would count them all as read.
@@ -1300,6 +1302,15 @@ const B3Elections = ({ c }: { c: Copy }) => {
           {/* The name beside the topic as a quiet byline (owner, 2026-11-25;
               the company in place of the header's role, review 2026-11-25). */}
           <p className="mt-4 text-small text-muted">Josua Kiviranta · Sassosa Consulting · {e.topic}</p>
+          {/* The article under the header (owner, ticket 23: "links under the
+              page header with good naming"). */}
+          {electionsArticle?.text[lang] && (
+            <Link href={{ pathname: "/articles/[slug]", query: { slug: electionsArticle.text[lang]!.slug } }} as={`${pageSlug(lang, "/articles")}/${electionsArticle.text[lang]!.slug}`} locale={lang}>
+              <a data-track="article" data-track-place="elections" className="mt-6 inline-block text-small underline underline-offset-4 hover:text-muted">
+                {e.articleLink}&nbsp;→
+              </a>
+            </Link>
+          )}
         </section>
       </div>
 
@@ -1807,7 +1818,7 @@ const VariantB3 = ({ c, lang, route, article }: { c: Copy; lang: Lang; route?: R
       {page === "background" && <B3Background c={c} />}
       {page === "case" && <B3Case c={c} />}
       {page === "privacy" && <B3Privacy c={c} />}
-      {page === "elections" && <B3Elections c={c} />}
+      {page === "elections" && <B3Elections c={c} lang={lang} />}
       {page === "services" && <B3Services c={c} />}
       {page === "articles" && <B3Articles c={c} lang={lang} />}
       {/* Keyed so the language switch and the next article start from their
