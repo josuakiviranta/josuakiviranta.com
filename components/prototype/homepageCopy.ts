@@ -50,6 +50,8 @@ export type Copy = {
      the main page's priced steps (owner, 2026-11-25). */
   elections: {
     headTitle: string;
+    // The link to the first article under the first screen (ticket 23).
+    articleLink: string;
     lead: string;
     urgency: string;
     title: string;
@@ -195,6 +197,7 @@ export const COPY: Record<Lang, Copy> = {
     },
     elections: {
       headTitle: "Finnish parliamentary elections 2027: candidate visibility in AI answers",
+      articleLink: "Read the article: candidate visibility in AI answers",
       lead: "Josua Kiviranta measures how often ChatGPT and Claude name a candidate in the 2027 Finnish parliamentary elections compared with others in their district.",
       urgency: "Election day 18 April 2027 · AI updates with a lag",
       title: "Does AI name you when a voter asks about the candidates in your electoral district?",
@@ -364,6 +367,7 @@ export const COPY: Record<Lang, Copy> = {
     },
     elections: {
       headTitle: "Eduskuntavaalit 2027: ehdokkaan näkyvyys tekoälyn vastauksissa",
+      articleLink: "Lue artikkeli: ehdokkaan näkyvyys tekoälyn vastauksissa",
       lead: "Josua Kiviranta mittaa, kuinka usein ChatGPT ja Claude mainitsevat eduskuntavaalien 2027 ehdokkaan saman vaalipiirin muihin ehdokkaisiin verrattuna.",
       urgency: "Vaalipäivä 18.4.2027 · Tekoäly päivittyy viiveellä",
       title: "Mainitseeko tekoäly sinut, kun äänestäjä kysyy vaalipiirisi ehdokkaista?",
@@ -533,6 +537,7 @@ export const COPY: Record<Lang, Copy> = {
     },
     elections: {
       headTitle: "Elezioni parlamentari finlandesi 2027: visibilità dei candidati nelle risposte dell’IA",
+      articleLink: "Leggi l’articolo: la visibilità del candidato nelle risposte dell’IA",
       lead: "Josua Kiviranta misura quanto spesso ChatGPT e Claude nominano un candidato alle elezioni parlamentari finlandesi 2027 rispetto agli altri della circoscrizione.",
       urgency: "Elezioni il 18 aprile 2027 · L’IA si aggiorna con ritardo",
       title: "L’IA ti nomina quando un elettore chiede dei candidati della tua circoscrizione?",
