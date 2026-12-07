@@ -36,6 +36,8 @@
   .strong { font-weight: 600; }
   .head { display: flex; align-items: center; gap: 22px; }
   .head img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 35%; }
+  /* The mark in the sheet's top-right corner, as high as the photo (owner, 2026-11-30). */
+  .mark { position: absolute; top: 40px; right: 64px; width: 84px; height: 84px; }
   .name { font-size: 36px; line-height: 1.15; }
   .role { font-size: 27px; color: rgb(107 114 124); }
   .hero { margin-top: 44px; }
@@ -46,6 +48,7 @@
 </head>
 <body>
   <div class="page">
+    <img class="mark" src="../public/favicon.svg" alt="">
     <div class="head">
       <img src="../public/profile-photo.jpg" alt="">
       <div>
